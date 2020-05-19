@@ -1,2 +1,2 @@
 # Documentation
-- [User scenario](https)
+- [User scenario](https://github.com/SqueezyDough/meesterproef-1920/wiki/User-scenario)
