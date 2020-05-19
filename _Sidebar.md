@@ -3,4 +3,5 @@
 - [User scenario](https://github.com/SqueezyDough/meesterproef-1920/wiki/User-scenario)
 
 # Progression
+- [Damian](https://github.com/damian1997/meesterproef-1920/wiki/Progression-Damian)
 - [Leroy](https://github.com/SqueezyDough/meesterproef-1920/wiki/Progressie-Leroy)
