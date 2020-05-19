@@ -4,6 +4,7 @@
 - meeting with the client
 - research Tenserflow
 - meeting with others from case
+- setup Github repo
 - debrief
 - Discuss code conventions
 - gave feedback to boilerplate
