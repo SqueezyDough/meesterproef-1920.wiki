@@ -1,6 +1,14 @@
 ## Week 1
 ### Monday
 #### Kickoff
+Today is the Kickoff of this course. The next 5 weeks Damian and I will create a new app for De voorhoede. We've been given this [case description](https://drive.google.com/file/d/1zm39lyWahC2_yAbnXlOGuLhrachnW9S4/view) (Dutch).
+
+In short
+> We'll create a medicine scanner which can recognise registration numbers / names from the packaging using Optical Character Recognition (OCR) and Machine Learning (ML).
+
+#### Meeting with the client
+We've had a meeting with the client to introduce ourselfs and the case was presented to us. We've had the chance to ask the client some questions.
+
 - meeting with the client
 - research Tenserflow
 - meeting with others from case
