@@ -58,7 +58,10 @@ gulp.task('compile-js', function(done) {
 Now that I have a JS compiler I can actually write JS for my scanner component. 
 
 #### Implement a camera stream
-The scanner component needs a bit of JS to make it work. This means it needs a fallback for when the browser doesn't support this functionality or the JS file won't load properly. For now it is sufficient to check if the browser supports this feature, using an if statement:
+The scanner component needs a bit of JS to make it work. The stream API has good browser support, except for IE. This means it needs a fallback for when the browser doesn't support this functionality or the JS file won't load properly. 
+![c72f1056baf8b5ea4d3b0a4c7d2e5065](https://user-images.githubusercontent.com/33430653/82445272-cc3bb300-9aa4-11ea-9262-3ee8ded739e6.png)
+
+For now it is sufficient to check if the browser supports this feature, using an if statement:
 ```
 if (navigator.mediaDevices.getUserMedia) {...}
 ```
