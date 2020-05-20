@@ -1,4 +1,4 @@
-## Week 1
+## Sprint 1
 ### Monday
 #### Kickoff
 Today is the Kickoff of this course. The next 5 weeks Damian and I will create a new app for De voorhoede. We've been given this [case description](https://drive.google.com/file/d/1zm39lyWahC2_yAbnXlOGuLhrachnW9S4/view) (Dutch).
@@ -7,7 +7,16 @@ In short
 > We'll create a medicine scanner which can recognise registration numbers / names from the packaging using Optical Character Recognition (OCR) and Machine Learning (ML).
 
 #### Meeting with the client
-We've had a meeting with the client to introduce ourselfs and the case was presented to us. We've had the chance to ask the client some questions.
+We've had a meeting with the client to introduce ourselfs and the case was presented to us. We've had the chance to ask the client some questions. This meeting gave us some valuable insights:
+
+##### The app
+They want this app for a client. They've already built a similar app, but that app scans the bar code which gives false-positives. They want to explore if a solution using the registration number and Machine learning works better. The app should work for everyone, even if no webcam is available. They also mentioned that the web app is purely conceptual. The app could work with just 3 medicines as long as the functionality works well.
+
+##### Machine learning
+The web app could use guess a medicine based on probability. It is up to us how we implement machine learning. We could try to train a model using photo's. Google Vision might be a good place to store photo's.
+
+##### Leaflet
+It is important the user has access to a leaflet. A link to the PDF file it sufficient however, but we could also try to read the file and present it using HTML and CSS.
 
 - meeting with the client
 - research Tenserflow
