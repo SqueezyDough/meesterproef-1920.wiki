@@ -9,14 +9,20 @@
 - Discuss code conventions
 - gave feedback to boilerplate
 
+------
+
 ### Tuesday
 - created user scenario
 - added gulp and sass template
 - restructured routing
 - discussed feedback from the client (regarding the debrief)
 
+------
+
 ### Wednesday
 > **Task of the day** - Create a basic scanner component that, for now, only accesses to camera or webcam.
+
+To access the camera I needed a bit of JS to make it work. However the gulpfile currently only compiles CSS. If I want to use JS i first need to let the gulpfile also compile js files.
 
 #### Compiling JS using gulpfile.js
 I've added additional functionality to the gulp file. It usually would only compile sass, but it can also compile and watch js files now. This needed some extra research, because compiling and minifying js is more complicated than css.
@@ -52,4 +58,34 @@ gulp.task('compile-js', function(done) {
 Now that I have a JS compiler I can actually write JS for my scanner component. 
 
 #### Implement a camera stream
-<img width="1440" alt="Screenshot 2020-05-20 at 13 34 42" src="https://user-images.githubusercontent.com/33430653/82441913-fee2ad00-9a9e-11ea-8d64-46368375ec80.png">
+The scanner component needs a bit of JS to make it work. This means it needs a fallback for when the browser doesn't support this functionality or the JS file won't load properly. For now it is sufficient to check if the browser supports this feature, using an if statement:
+```
+if (navigator.mediaDevices.getUserMedia) {...}
+```
+We've planned to create an overview page where the user can search for a medicine manually, which we will implement later in this course.
+
+Next in my component I will define which video constraints to use:
+```
+navigator.mediaDevices.getUserMedia({ 
+        audio: false, 
+        video: {
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+        }
+    })
+```
+The scanner won't need audio, so this can be set to false. For the video I've defined an ideal resolution. I think 720p is perfect for capturing text using Optical character recognition (OCR), but other resolutions are also supported.
+
+Next we save the stream to the video's source object and catch error for when it goes wrong. Later in this course we'll implement better error handling, so the user gets notified when something goes wrong. 
+```
+.then((stream) => {
+        video.srcObject = stream
+    })
+.catch((err) => {
+        console.log('Error: ', err)
+    })
+```
+
+The component is now done. I've captured a screenshot from the result below.
+
+<img width="720" alt="Screenshot 2020-05-20 at 13 34 42" src="https://user-images.githubusercontent.com/33430653/82441913-fee2ad00-9a9e-11ea-8d64-46368375ec80.png">
