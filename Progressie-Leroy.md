@@ -18,7 +18,10 @@ The web app could use guess a medicine based on probability. It is up to us how 
 ##### Leaflet
 It is important the user has access to a leaflet. A link to the PDF file it sufficient however, but we could also try to read the file and present it using HTML and CSS.
 
-- meeting with the client
+##### API
+I've asked some questions about the API itself. I noticed we did not receive any documentation from it. It turned out there was little to document on. The API accepts an ID or you can use `?registrationNumber=[key]` to look up a medicine by registration number.
+
+#### Research
 - research Tenserflow
 - meeting with others from case
 - setup Github repo
