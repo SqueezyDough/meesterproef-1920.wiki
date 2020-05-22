@@ -118,6 +118,9 @@ The component is now done. I've captured a screenshot from the result below.
 ## Thursday
 > **Task of the day** - Send snaphots from the camera feed to the server and read the data with OCR.
 
+### Read docs
+Today is our first test with OCR. We discovered that OCR has lots of documentation to consume.
+
 ------
 
 ## Friday
