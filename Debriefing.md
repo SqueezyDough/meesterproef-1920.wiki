@@ -88,15 +88,15 @@ available. The API has the following structure:
 ------
 
 ### Week 2
-- Error handling
-- Add leaflets
 - Implement a caching strategy.
-
+- Train OCR models
 ------
 
 ### Week 3
 - Finetune algorithm. Create fallbacks when the registration can not be read properly.
 - Test and Improve accessibility.
+- Error handling
+- Add leaflets
 
 ------
 
