@@ -113,5 +113,15 @@ The component is now done. I've captured a screenshot from the result below.
 
 <img width="720" alt="Screenshot 2020-05-20 at 13 34 42" src="https://user-images.githubusercontent.com/33430653/82441913-fee2ad00-9a9e-11ea-8d64-46368375ec80.png">
 
+------
+
+Thursday
+> **Task of the day** - Send snaphots from the camera feed to the server and read the data with OCR.
+
+------
+
+Friday
+> **Task of the day** - ...
+
 ## Sources
 [MDN - user media](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
