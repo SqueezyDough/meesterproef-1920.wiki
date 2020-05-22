@@ -1,4 +1,8 @@
 # Sprint 1
+## Sprint goal
+> Create a basic OCR app that scans an image and tries to find the RVG code from the API.
+
+
 ## Monday
 ### Kickoff
 Today is the Kickoff of this course. The next 5 weeks Damian and I will create a new app for De voorhoede. We've been given this [case description](https://drive.google.com/file/d/1zm39lyWahC2_yAbnXlOGuLhrachnW9S4/view) (Dutch).
@@ -32,6 +36,8 @@ I've asked some questions about the API itself. I noticed we did not receive any
 ------
 
 ## Tuesday
+> **Daily task(s)** - ...
+
 - created user scenario
 - added gulp and sass template
 - restructured routing
@@ -40,7 +46,7 @@ I've asked some questions about the API itself. I noticed we did not receive any
 ------
 
 ## Wednesday
-> **Task of the day** - Create a basic scanner component that, for now, only accesses to camera or webcam.
+> **Daily task(s)** - Create a basic scanner component that, for now, only accesses to camera or webcam.
 
 To access the camera I needed a bit of JS to make it work. However the gulpfile currently only compiles CSS. If I want to use JS i first need to let the gulpfile also compile js files.
 
@@ -116,7 +122,7 @@ The component is now done. I've captured a screenshot from the result below.
 ------
 
 ## Thursday
-> **Task of the day** - Send snaphots from the camera feed to the server and read the data with OCR.
+> **Daily task(s)** - Send snaphots from the camera feed to the server and read the data with OCR.
 
 ### Read docs
 Today is our first test with OCR. We discovered that OCR has lots of documentation to consume.
@@ -124,7 +130,9 @@ Today is our first test with OCR. We discovered that OCR has lots of documentati
 ------
 
 ## Friday
-> **Task of the day** - ...
+> **Daily task(s)**
+> - Add service worker
+> - Deploy on Heroku
 
 ## Sources
 [MDN - user media](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
