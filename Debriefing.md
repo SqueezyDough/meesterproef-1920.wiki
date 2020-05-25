@@ -80,15 +80,19 @@ available. The API has the following structure:
 - First OCR test
 
 #### Friday
-- Try to match registration number with API
 - Deploy on Heroku
+- Implement a caching strategy.
 
 </details>
 
 ------
 
 ### Week 2
-- Implement a caching strategy.
+- Fix service-worker
+- Try to match registration number with API
+- Create basic overview page
+- Add elastic search/algolia
+- Read docs OCR Training models
 - Train OCR models
 ------
 
