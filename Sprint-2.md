@@ -4,4 +4,5 @@ Maandag
 - Overview page
 
 Dinsdag
+- Clean up code
 - Add database with mongodb and mongoose
