@@ -6,3 +6,7 @@ Maandag
 Dinsdag
 - Clean up code
 - Add database with mongodb and mongoose
+
+Wednesday
+- Discuss new data model with buckets and clusters
+- Create ERD
