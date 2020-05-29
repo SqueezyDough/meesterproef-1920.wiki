@@ -1,4 +1,3 @@
-# Sprint 1
 ## Sprint goal
 > Create a basic OCR app that scans an image and tries to find the RVG code from the API. Use caching to save the API data to increase performance.
 
@@ -45,6 +44,14 @@ We've discussed how we would name variables and what app structure to use. We've
 > **Daily task(s)** - Discuss client feedback, create user scenario and work further on boilerplate
 
 ### Client feedback
+The client reviewed the debrief today. He sent this feedback via Slack:
+
+> Ziet er goed uit Leroy! Grondige debriefing en al lekker ver uitgewerkt met een planning en dergelijke. Lekker bezig! Ik zag dat jullie dit hebben opgenomen als user requirement:
+The webapp must be usable for everyone, even if the user does not or cannot use the camera or webcam. A manual option to enter registration numbers is required.
+Misschien dat dit een beetje overkwam als harde eis gisteren, maar dit is meer een nice to have
+
+Looking at this feedbcak we can be very happy. I later said to him that we work in a team of 2, so the manual option is definitely achievable.
+
 #### What was good
 The client was very surprised with how much we had done in just one week. He liked that the scanner scans an image real-time (every 2 seconds).
 
@@ -274,6 +281,9 @@ I've came across a post on this [stack overflow](https://stackoverflow.com/quest
 
 #### Trial and error
 I've really tried everything that people said how to do it and more, but just couldn't get this to work. Stripping the metadata from the base64 string (both with split or a regex) and putting in the base64 string directly all didn't fix it. After some hours I had to give up. The demo was still better with the added output on the page, but I couldn't get this done properly.
+
+## Conclusion
+I am very happy with what we achieved this week. The client liked our debrief and what we were planning. We've set up a repo and created a boilerplate. We also had our first feature working. The app can already scan a RVG number! Everything is set up for next week.
 
 ## Sources
 [MDN - user media](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
