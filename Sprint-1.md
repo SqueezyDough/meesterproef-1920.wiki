@@ -136,7 +136,7 @@ Today is our first test with OCR. We discovered that OCR has lots of documentati
 ------
 
 ## Sunday
-> **Daily task(s)** - Prepping for the first demo
+> **Daily task(s)** - Prepping for the first demo.
 I've spent a bit of extra time to create a demo that better showed the output and did some refactors here and there.
 
 # Image here
