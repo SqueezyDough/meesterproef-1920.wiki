@@ -139,16 +139,17 @@ Today is our first test with OCR. We discovered that OCR has lots of documentati
 > **Daily task(s)** - Prepping for the first demo
 I've spent a bit of extra time to create a demo that better showed the output and did some refactors here and there.
 
-### Image here
+# Image here
+
 I first made it so that the OCR output not only was logged in the console, but also appeared on the page, so we could show a nicer demo
 
 ### Researching reading from a Buffer directly
 Currently we create snapshots with the camera on the client and send the base64 string to ther server. The server then creates a new image from it and temporarily stores it on the server in a `.temp folder`. This image will be deleted immediately it is being processed by OCR on the server. This wasn't a perfect solution, because we first have to send the entire base64 string to the server and then write and delete images on the server, before the OCR output gets back to the client with the read text.
 
-I've came across a post on this [stack overflow](https://stackoverflow.com/questions/58225076/how-to-use-ocr-in-node-js-with-buffer-image) page that indicated that you could also read the text from a Buffer, which is created from the base54 string. This made the write/deleting the image on the server unnecessary.
+I've came across a post on this [stack overflow](https://stackoverflow.com/questions/58225076/how-to-use-ocr-in-node-js-with-buffer-image) page that indicated that you could also read the text from a Buffer, which is created from the base64 string. This made the write/deleting the image on the server unnecessary.
 
 #### Trial and error
-I've really did and tried everything that people said how to do it an more, but just couldn't get thus to work. Stripping the metadata form the base64 string (both with split or a regex), putting in the base64 string directly all didn't fix it. After some hours I had to give up. The demo was still better with the added output on the page, but I couldn't get this done properly.
+I've really tried everything that people said how to do it and more, but just couldn't get this to work. Stripping the metadata from the base64 string (both with split or a regex) and putting in the base64 string directly all didn't fix it. After some hours I had to give up. The demo was still better with the added output on the page, but I couldn't get this done properly.
 
 ## Sources
 [MDN - user media](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
