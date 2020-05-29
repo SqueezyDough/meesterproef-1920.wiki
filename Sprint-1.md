@@ -277,7 +277,10 @@ I've came across a post on this [stack overflow](https://stackoverflow.com/quest
 I've really tried everything that people said how to do it and more, but just couldn't get this to work. Stripping the metadata from the base64 string (both with split or a regex) and putting in the base64 string directly all didn't fix it. After some hours I had to give up. The demo was still better with the added output on the page, but I couldn't get this done properly.
 
 ## Conclusion
-I am very happy with what we achieved this week. The client liked our debrief and what we were planning. We've set up a repo and created a boilerplate. We also had our first feature working. The app can already scan a RVG number! Everything is set up for next week.
+I am very happy with what we achieved this week. The client liked our debrief and what we were planning. We've set up a repo and created a boilerplate. We also had our first feature working. The app can already scan a RVG number! Everything is set up for next week. 
+
+### Missed task
+We didn't look for a matching RVG code from the API. The app can recognise the RVG number but we don't do anything with it yet. That is something for next week.
 
 ## Sources
 [MDN - user media](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
