@@ -129,15 +129,82 @@ Today is our first test with OCR. We discovered that OCR has lots of documentati
 ------
 
 ## Friday
-> **Daily task(s)**
-> - Add service worker
-> - Deploy on Heroku
+> **Daily task(s)** - Save the output from the API on the server and deploy on Heroku
+
+# Add service worker
+We first planned to save the API data on the server temporarily so the API wouldn't receive to many requests. However, at that time Damian was working on the back-end, so it wouldn't be good to work in the same file for saving the API data, because this would generate a merge conflict. Therefore we decided to move the service worker to this week, since that would've replaced this feature anyway. So a bit soon, but here we go!
+
+## Using the old service worker
+We've already made a service worker during the PWA course, and that one was already good. However it actually had some features we didn't need to use, like saving fonts and images (and recognizing these file types). Basically I stripped this service worker to its core features and everything was set.
+
+<details>
+<summary>View core features </summary>
+
+### Detecting core and html files
+```
+self.addEventListener('fetch', e => {
+    // cache only strategy
+    if (isCoreGetRequest(e.request))  {
+        // open from cache
+        e.respondWith(
+            caches.open(CORE_CACHE_NAME)
+                .then(cache => cache.match(e.request.url))
+        )
+    // generic fallback
+    } else if (isHtmlGetRequest(e.request)) {
+        e.respondWith(
+            caches.open('html-cache')
+                .then(cache => cache.match(e.request.url))
+                .then(res => res ? res : fetchAndCache(e.request, 'html-cache')
+                .catch(e => {
+                    return caches.open(CORE_CACHE_NAME)
+                        .then(cache => cache.match('/offline'))
+                })
+            )
+        )
+    }
+})
+```
+
+### Fetch and cache the files
+```
+self.addEventListener('fetch', e => {
+    // cache only strategy
+    if (isCoreGetRequest(e.request))  {
+        // open from cache
+        e.respondWith(
+            caches.open(CORE_CACHE_NAME)
+                .then(cache => cache.match(e.request.url))
+        )
+    // generic fallback
+    } else if (isHtmlGetRequest(e.request)) {
+        e.respondWith(
+            caches.open('html-cache')
+                .then(cache => cache.match(e.request.url))
+                .then(res => res ? res : fetchAndCache(e.request, 'html-cache')
+                .catch(e => {
+                    return caches.open(CORE_CACHE_NAME)
+                        .then(cache => cache.match('/offline'))
+                })
+            )
+        )
+    }
+})
+```
+
+That's all I had to do really.
+
+</details
+
+## Deploy on Heroku
+My other task was to deploy on Heroku. This was actually a bit more challenging than usual, because Tesseract OCR needs to be installed on the server as well as a separate build package. It took some time for me to figure this out. After hours of research and trial and error using different methods (like using deprecated stuff that Heroku already had integrated) I finally figured out. I apparently didn't need to have an Aptfile or a buildpack file, nor create new environment variables or add stuff via the Heroku console. I just had to add [this link](https://github.com/cofacts/heroku-buildpack-tesseract) to the build packs and make sure it would use the nodejs build pack last. All the other stuff I tried was already deprecated by Heroku :(
 
 ------
 
 ## Sunday
 > **Daily task(s)** - Prepping for the first demo.
-I've spent a bit of extra time to create a demo that better showed the output and did some refactors here and there.
+
+I've spent a bit of extra time to create a demo that better showed the output and did (and tried) some refactors here and there.
 
 # Image here
 
