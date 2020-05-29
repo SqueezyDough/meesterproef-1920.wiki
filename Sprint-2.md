@@ -1,4 +1,4 @@
-> ### For this sprint I want to express some BIG THANKS to my rubber duck @Damian for listening and sometimes squeak some criticism while I unleashed my terrible Machine learning algorithms on him.
+> ### For this sprint I want to express some BIG THANKS to my rubber duck @Damian for listening and sometimes squeak some criticism while I unleashed my terrible machine learning algorithms on him.
 
 ------
 
