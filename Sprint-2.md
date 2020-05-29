@@ -34,20 +34,20 @@ When the right medicine is 3rd in the results, we can either increase the score 
 This might work well in some cases, but this will ultimately be a popularity contest as the more popular medicine simply will get higher and higher in the list.
 
 ### Binding matching clusters (best solution)
-On time only and when a medicine is first searched for, it will look through all buckets an look for other matching clusters and saves it into the database.  When searching again, cluster that match with more than 1 other clusters will quickly look them up. We can directly search for them by ID, because we save the IDs of all clusters with similar names in the cluster object.
+One time only, and when a medicine is searched for for the first time, it will look through all buckets an look for other matching clusters and saves it into the database. When searching again, cluster that match with more than 1 other clusters will quickly look them up. We can directly search for them by ID, because we save the IDs of all clusters with similar names in the cluster object.
 
 ## Issue
-This will increase the load time for the first user, but the users who come after it don't have to worry about it.
+This will (significantly) increase the load time for the first user, but the users who come after it don't have to worry about it.
 
 ## Why this is the better solution
 This solution is better, because it can give a precise number of matching clusters
 
 It's easier to tweak the threshold. If there are no matching clusters, you can quickly show the result. Tweaking is easier when you don't have to look after percentages or scores.
 
-It doesn't matter on how popular a medicine is. The function will give a definite answer to how reliable the the OCR output will be, without having to continuously tweak a score or percentage.
+It doesn't matter on how popular a medicine is. The function will give a definite answer to how reliable the OCR output will be, without having to continuously tweak a score or percentage.
 
-Once the clusters are binded, no other operations will have to be run, increasing the overall performance all users who search for the medicine afterwards. 
+Once the clusters are binded, no other operations will have to be run, increasing the overall performance for all users who search for the medicine afterwards. 
 
-Because the clusters are all binded, the other clusters that have a similar name also save the ID's from the searched cluster. This creates a small network of similar clusters. This ultimately means the operation will also improve performance when the other clusters are looked for.
+Because the clusters are all binded, the other clusters that have a similar name also save the ID's from the searched cluster. This will create a network of similar clusters, which ultimately means the operation will also improve performance when the other clusters are looked for.
 
 
