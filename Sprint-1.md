@@ -25,7 +25,7 @@ It is important the user has access to a leaflet. A link to the PDF file it suff
 I've asked some questions about the API itself. I noticed we did not receive any documentation from it. It turned out there was little to document on. The API accepts an ID or you can use `?registrationNumber=[key]` to look up a medicine by registration number.
 
 ### Research
-After the first meeting Damian and I discussed what the client was expecting from us. More on that in the debrief. 
+After the first meeting Damian and I discussed what the client was expecting from us. More on that in the [debrief](https://github.com/SqueezyDough/meesterproef-1920/wiki/Debriefing). 
 
 #### Tensorflow
 [Tensorflow](https://www.tensorflow.org/) was interesting to us because it is a package that can recognize images and train the model to make this better. Damian and I did lots of research into this, but ultimately thought it was to difficult to implement. Tensorflow works with tensors and neural networks. Both concepts we knew little about. Besides, we could only find examples that use a pre-trained model while we wanted to train our own model. Although really interesting because of the possibilities, Tensorflow was something we had to slide.
@@ -34,7 +34,7 @@ After the first meeting Damian and I discussed what the client was expecting fro
 We had a short meeting while we struggled with Tensorflow to see if they had seen this package or how they would do the recognition part. We found out they all looked into Text recognition using Tesseract. We discovered this package was a good fit for the project. Obviously the client recommended this as well, but we just wanted to look for other options. We decided that it should be Tesseract and try to come up with something the either trains Tesseract or create our own algorithm for ML.
 
 ### Debrief
-After we decided how we wanted to meet the clients demands, we made a debrief so we could present this the next day.
+After we decided how we wanted to meet the clients demands, we made a [debrief](https://github.com/SqueezyDough/meesterproef-1920/wiki/Debriefing) so we could present this the next day.
 
 ### Setting up the basics and discuss conventions
 We've discussed how we would name variables and what app structure to use. We've then set up a basic boilerplate for the project and set up the Github repo with a full project board, branches and issues. 
