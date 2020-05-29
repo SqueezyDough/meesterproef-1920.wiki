@@ -37,6 +37,8 @@ Friday
 - Finish cluster logic
 - Write docs
 
+### Friday night (22:30 PM) - Call Damian to pitch and review my new certainty algorithm
+
 ## Dealing with certainty
 A known issue is that the OCR output isn't 100% reliable. This means we can never give assurances that the matched medicine(s) are also the correct ones. To tackle this problem as much as possible we want to add a degree of certainty to the entire cluster. When this number is too low, it will also look for other results in the same bucket or other buckets that also match with the input. When this number is high enough, we can be decently certain so that we don't have to look for other results and therefore save a bit of performance. The big issue is however how will we calculate this certainty number. I've thought of several solutions
 
