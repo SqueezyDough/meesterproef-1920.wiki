@@ -10,6 +10,7 @@ The client was very surprised with how much we had done in just one week. He lik
 #### What could be better
 He said the feedback could be better. There currently is no loading state and you just see what the scanner has scanned. Nothing is matched with the API yet, so it doesn't give any real results. He also added it would be nice if you could actually see what text is being recognized real-time, like showing a border around the text.
 
+He also said it isn't clear what the user should do here. There are no instructions or intro on the homepage. Both fair points. We explained that's definitely something we will be adding. For the first week we focused on getting the OCR to work.
 
 Dinsdag
 - Clean up code
