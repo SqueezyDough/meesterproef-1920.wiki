@@ -44,6 +44,13 @@ We've discussed how we would name variables and what app structure to use. We've
 ## Tuesday
 > **Daily task(s)** - Discuss client feedback, create user scenario and work further on boilerplate
 
+### Client feedback
+#### What was good
+The client was very surprised with how much we had done in just one week. He liked that the scanner scans an image real-time (every 2 seconds).
+
+#### What could be better
+He said the feedback could be better. There currently is no loading state and you just see what the scanner has scanned. Nothing is matched with the API yet, so it doesn't give any real results. He also added it would be nice if you could actually see what text is being recognized real-time, like showing a border around the text.
+
 ### User scenario
 I first created a user [User scenario](https://github.com/SqueezyDough/meesterproef-1920/wiki/User-scenario). This created a better understanding of our user. Our client said that this app should be for everyone. That might be true but the app does a user scenario that is not applicable for everyone. The app will most likely be used by someone who is using new medicine(s) and quickly wants to look up the leaflet. Someone who is using the medicines for years, probably knows how to take them.
 
@@ -62,10 +69,6 @@ gulp.task("compile-sass", function() {
   }));
 });
 ```
-
-- added gulp and sass template
-- restructured routing
-- discussed feedback from the client (regarding the debrief)
 
 ------
 
