@@ -8,5 +8,18 @@ Dinsdag
 - Add database with mongodb and mongoose
 
 Wednesday
+- Code review
 - Discuss new data model with buckets and clusters
 - Create ERD
+
+Thursday
+- design review
+- Refactor db code to new bucket system
+- Update ERD
+- Create cluster model
+- Addcluster logic
+
+Friday
+- Meetup with client
+- Finish cluster logic
+- Write docs
