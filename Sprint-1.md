@@ -124,7 +124,36 @@ The component is now done. I've captured a screenshot from the result below.
 > **Daily task(s)** - Send snaphots from the camera feed to the server and read the data with OCR.
 
 ### Read docs
-Today is our first test with OCR. We discovered that OCR has lots of documentation to consume.
+Today is our first test with OCR. We discovered that OCR has lots of documentation to consume, but creating a script that reads just images doesn't take a lot of code. 
+
+```
+return tesseract.recognize(image_path, config)
+    .then(text => {	   
+        console.log("Result:", text)	        
+        return text
+    })	    
+})
+```
+
+Using this line of code Tesseract reads an image from a file on the server. This was very simple to do. I did need something that writes an image to the server and deletes it when it is done. The code below is (almost) the final code that made it to the first demo.
+
+```
+exports.snapshot = async function(req, res) {
+  const file_directory = './temp'
+  const file_id = uid()
+  const base64_data = req.body.file.replace(/^data:image\/jpeg;base64,/, '')
+
+  writeSnapshot(base64_data, file_id, file_directory )
+  const recognised_text = await tesseract.recogniseText(`${file_directory}/${file_id}.jpg`)
+  removeSnapshot(file_id, file_directory)
+
+  console.log(recognised_text)
+
+  res.send('Snapshot scanned')
+}
+```
+
+This code snippet defines a directory and creates a unique id string. It then removes the metadat from the base64 string so it can be saved as an image. When that is done we can read the image and we delete the file afterwards. I've then logged the result from the OCR scanner.
 
 ------
 
