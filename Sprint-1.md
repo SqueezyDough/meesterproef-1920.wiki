@@ -131,16 +131,16 @@ Today is our first test with OCR. We discovered that OCR has lots of documentati
 ## Friday
 > **Daily task(s)** - Save the output from the API on the server and deploy on Heroku
 
-# Add service worker
+### Add service worker
 We first planned to save the API data on the server temporarily so the API wouldn't receive to many requests. However, at that time Damian was working on the back-end, so it wouldn't be good to work in the same file for saving the API data, because this would generate a merge conflict. Therefore we decided to move the service worker to this week, since that would've replaced this feature anyway. So a bit soon, but here we go!
 
-## Using the old service worker
+#### Using the old service worker
 We've already made a service worker during the PWA course, and that one was already good. However it actually had some features we didn't need to use, like saving fonts and images (and recognizing these file types). Basically I stripped this service worker to its core features and everything was set.
 
 <details>
 <summary>View core features </summary>
 
-### Detecting core and html files
+##### Detecting core and html files
 ```
 self.addEventListener('fetch', e => {
     // cache only strategy
@@ -166,7 +166,7 @@ self.addEventListener('fetch', e => {
 })
 ```
 
-### Fetch and cache the files
+##### Fetch and cache the files
 ```
 self.addEventListener('fetch', e => {
     // cache only strategy
