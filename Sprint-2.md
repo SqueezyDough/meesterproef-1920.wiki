@@ -39,6 +39,9 @@ One time only, and when a medicine is searched for for the first time, it will l
 ## Issue
 This will (significantly) increase the load time for the first user, but the users who come after it don't have to worry about it.
 
+### Possible fix
+Bind the entire network before the app goes live.
+
 ## Why this is the better solution
 This solution is better, because it can give a precise number of matching clusters
 
