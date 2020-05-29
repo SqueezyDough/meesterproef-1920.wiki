@@ -1,5 +1,7 @@
 > ### For this sprint I want to express some BIG THANKS to my rubber duck @Damian for listening and sometimes squeak some criticism while I unleashed my terrible Machine learning algorithms on him.
 
+------
+
 Maandag
 - Client demo
 - Fix service worker. html cache sloeg geen pagina's op.
