@@ -25,7 +25,7 @@ Friday
 - Write docs
 
 ## Dealing with certainty
-A known issue is that the OCR output isn't 100% reliable. This means we can never give assurances that the matched medicine(s) are also the correct ones. To tackle this problem as much as possible we want to add a degree of certainty to the entire cluster. When this number is too low, it will also look for other results in the same bucket or other buckets that also match with the input. When this number is high enough, we can be decently certain that we don't have to look for other results and therefore save a bit of performance. The big issue is however how will we calculate this certainty number. I've thought of several solutions
+A known issue is that the OCR output isn't 100% reliable. This means we can never give assurances that the matched medicine(s) are also the correct ones. To tackle this problem as much as possible we want to add a degree of certainty to the entire cluster. When this number is too low, it will also look for other results in the same bucket or other buckets that also match with the input. When this number is high enough, we can be decently certain so that we don't have to look for other results and therefore save a bit of performance. The big issue is however how will we calculate this certainty number. I've thought of several solutions
 
 ### Certainty as a score (or percentage)
 When the right medicine is 3rd in the results, we can either increase the score of the right medicine or lower the score of the medicines that currently have a higher score (or both) to get the right medicine higher in the list.
