@@ -194,7 +194,7 @@ self.addEventListener('fetch', e => {
 
 That's all I had to do really.
 
-</details
+</details>
 
 ## Deploy on Heroku
 My other task was to deploy on Heroku. This was actually a bit more challenging than usual, because Tesseract OCR needs to be installed on the server as well as a separate build package. It took some time for me to figure this out. After hours of research and trial and error using different methods (like using deprecated stuff that Heroku already had integrated) I finally figured out. I apparently didn't need to have an Aptfile or a buildpack file, nor create new environment variables or add stuff via the Heroku console. I just had to add [this link](https://github.com/cofacts/heroku-buildpack-tesseract) to the build packs and make sure it would use the nodejs build pack last. All the other stuff I tried was already deprecated by Heroku :(
