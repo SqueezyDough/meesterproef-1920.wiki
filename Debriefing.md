@@ -97,15 +97,16 @@ available. The API has the following structure:
 ------
 
 ### Week 3
+- Add DLC and Actor diagram
 - Finetune algorithm. Create fallbacks when the registration can not be read properly.
 - Test and Improve accessibility.
-- Error handling
 - Add leaflets
 
 ------
 
 ### Week 4
-- Optimise perfomance
+- Error handling
+- Optimise performance
 - Testing
 
 ------
