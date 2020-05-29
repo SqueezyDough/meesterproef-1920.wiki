@@ -42,9 +42,27 @@ We've discussed how we would name variables and what app structure to use. We've
 ------
 
 ## Tuesday
-> **Daily task(s)** - ...
+> **Daily task(s)** - Discuss client feedback, create user scenario and work further on boilerplate
 
-- created user scenario
+### User scenario
+I first created a user [User scenario](https://github.com/SqueezyDough/meesterproef-1920/wiki/User-scenario). This created a better understanding of our user. Our client said that this app should be for everyone. That might be true but the app does a user scenario that is not applicable for everyone. The app will most likely be used by someone who is using new medicine(s) and quickly wants to look up the leaflet. Someone who is using the medicines for years, probably knows how to take them.
+
+### Further work on the boilerplate
+I added a folder structure for the SASS files and added some basic pages and files we will most likely use for SASS. To compile it I've set up a gulp file which can compile sass and refreshes the browser when a change happens on a sass or html file. The compiled CSS is also minified.
+
+```
+gulp.task("compile-sass", function() {
+  return gulp.src("./dev-assets/sass/**/*.scss")
+  .pipe(plugins.sass())
+  .on("error", plugins.sass.logError)
+  .pipe(plugins.cleanCss())
+  .pipe(gulp.dest("static/dist"))
+  .pipe(browserSync.reload({
+    stream: true
+  }));
+});
+```
+
 - added gulp and sass template
 - restructured routing
 - discussed feedback from the client (regarding the debrief)
