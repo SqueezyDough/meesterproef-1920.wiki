@@ -1,7 +1,15 @@
 Maandag
+- Client demo
 - Fix service worker. html cache sloeg geen pagina's op.
 - API controller
 - Overview page
+
+#### What was good
+The client was very surprised with how much we had done in just one week. He liked that the scanner scans an image real-time (every 2 seconds).
+
+#### What could be better
+He said the feedback could be better. There currently is no loading state and you just see what the scanner has scanned. Nothing is matched with the API yet, so it doesn't give any real results. He also added it would be nice if you could actually see what text is being recognized real-time, like showing a border around the text.
+
 
 Dinsdag
 - Clean up code
