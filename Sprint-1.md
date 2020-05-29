@@ -276,6 +276,23 @@ I've came across a post on this [stack overflow](https://stackoverflow.com/quest
 #### Trial and error
 I've really tried everything that people said how to do it and more, but just couldn't get this to work. Stripping the metadata from the base64 string (both with split or a regex) and putting in the base64 string directly all didn't fix it. After some hours I had to give up. The demo was still better with the added output on the page, but I couldn't get this done properly.
 
+## Prototype for the first demo
+These are the images from our first prototype we showed to the client.
+
+### Home page
+<img width="1440" alt="Screenshot 2020-05-29 at 10 47 53" src="https://user-images.githubusercontent.com/33430653/83313152-3e369980-a215-11ea-87a9-30e60881a499.png">
+
+The homepage just shows a link to the overview page and the scanner. We liked the dotted background because it reminded us to the Braille dots that's always on medicine packages.
+
+------
+
+### Scanner
+<img width="1440" alt="Screenshot 2020-05-24 at 22 17 17" src="https://user-images.githubusercontent.com/33430653/83313144-3676f500-a215-11ea-8206-38128c198d96.png">
+
+
+Here you can see the OCR in all its glory. I've scanned the Paracetemol box and the image is read with OCR and send back to the client.
+
+------
 ## Conclusion
 I am very happy with what we achieved this week. The client liked our debrief and what we were planning. We've set up a repo and created a boilerplate. We also had our first feature working. The app can already scan a RVG number! Everything is set up for next week. 
 
