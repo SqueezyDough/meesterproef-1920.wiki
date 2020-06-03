@@ -1,4 +1,6 @@
-## Monday
+## Tuesday
+
+- Apply rules from json file
 
 ### First optimization:
 Read first word and apply rules
@@ -37,6 +39,11 @@ CLUSTER_RULES.forEach(rule => {
    })
 })
 ```
+
+## Wednesday
+- Match similar clusters
+- refactor 
+
 
 
 Second optimization
