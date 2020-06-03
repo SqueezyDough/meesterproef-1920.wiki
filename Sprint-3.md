@@ -22,6 +22,22 @@ rule.subscriptions.forEach(subscription => {
 })
 ```
 
+Take first word or sub
+```
+// take first word
+let identifier = fullname.split(' ')[0]
+
+CLUSTER_RULES.forEach(rule => {
+   rule.subscriptions.forEach(subscription => {
+       // look if fullname includes the subscription and overwrite identifier
+       if (fullname.includes(subscription)) {
+           console.log(`Found rule: ${fullname} -> ${rule.preferredIdentifier} from subscription ${subscription}`)
+           identifier = rule.preferredIdentifier  
+       }
+   })
+})
+```
+
 
 Second optimization
 Read subscription and check in full name
