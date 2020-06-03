@@ -42,7 +42,7 @@ CLUSTER_RULES.forEach(rule => {
 
 ## Wednesday
 - Match similar clusters
-- refactor 
+- Add reset to cluster functions
 
 
 
