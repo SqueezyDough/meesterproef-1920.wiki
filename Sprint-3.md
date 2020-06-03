@@ -12,6 +12,16 @@ if (rule.subscriptions.includes(identifier)) {
 }
 ```
 
+Improved to just look at the word
+```
+rule.subscriptions.forEach(subscription => {
+   if (identifier.includes(subscription)) {
+       console.log(`Found rule: ${identifier} -> ${rule.preferredIdentifier} from subscription ${subscription}`)
+       identifier = rule.preferredIdentifier  
+   }
+})
+```
+
 
 Second optimization
 Read subscription and check in full name
