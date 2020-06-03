@@ -12,7 +12,7 @@ if (rule.subscriptions.includes(identifier)) {
 }
 ```
 
-Improved to just look at the word
+Improved to just look at the word in a string
 ```
 rule.subscriptions.forEach(subscription => {
    if (identifier.includes(subscription)) {
