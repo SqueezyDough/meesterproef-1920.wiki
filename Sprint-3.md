@@ -45,6 +45,10 @@ CLUSTER_RULES.forEach(rule => {
 - Add reset to cluster functions
 
 
+# Thursday
+- Populate clusters with medicines
+
+
 
 Second optimization
 Read subscription and check in full name
