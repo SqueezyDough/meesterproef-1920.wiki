@@ -47,6 +47,7 @@ CLUSTER_RULES.forEach(rule => {
 
 # Thursday
 - Populate clusters with medicines
+- Create DLC
 
 
 
