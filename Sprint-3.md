@@ -44,12 +44,15 @@ CLUSTER_RULES.forEach(rule => {
 - Match similar clusters
 - Add reset to cluster functions
 
+Second optimization
+- Read subscription and check in full name
+
 
 # Thursday
 - Populate clusters with medicines
 - Create DLC
 
+- Friday
+- create wireframew
+- Change homepage UI
 
-
-Second optimization
-Read subscription and check in full name
