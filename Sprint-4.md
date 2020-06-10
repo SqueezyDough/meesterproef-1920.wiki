@@ -7,5 +7,5 @@
 - Also had a meeting with Info.nl
 
 # Wednesday
-- Fixed the DB issue
+- Fixed the DB issue. Fixed it by changing how medicines where pushed to a cluster and immediately populate it
 - Added no-js message
