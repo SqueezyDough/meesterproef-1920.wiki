@@ -13,3 +13,8 @@
 # Thursday
 - Update sw: cache scripts, fonts, images and manifest
 - Fix form no-js message on mobile
+
+# Friday
+- Meeting with client
+- Store medicines in Local storage
+- Presentation to De Voorhoede
