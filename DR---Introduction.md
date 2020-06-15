@@ -1,7 +1,7 @@
 ## Introduction
 ### Problem definition
 #### History
-[De voorhoede](https://www.voorhoede.nl/nl/) has built an application for a client named Medkit that can scan barcodes to get information about a medicine. From testing, this solution wasn't fully reliable however. It can give false positives to the user. Because Consumer Medicine Information (CMI) leaflets contain sensitive information about medicine usage, CMIs should be accurate at all times. 
+[De voorhoede](https://www.voorhoede.nl/nl/) has built an application for a client named Medkit that can scan barcodes to get information about a medicine. From testing, this solution wasn't fully reliable. It can give false positives to the user. Because Consumer Medicine Information (CMI) leaflets contain sensitive information about medicine usage, CMIs should be accurate at all times. 
 
 #### The assignment
 Our client is looking for a better solution for their medicine scanner. They want to see if an application that uses Machine Learning (ML) or Deep Learning (DL) and Optical Character Recognition (OCR) gives more reliable results. 
