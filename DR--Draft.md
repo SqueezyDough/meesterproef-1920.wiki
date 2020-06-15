@@ -78,7 +78,7 @@ In our button design we distinguish them between buttons that are relevant to sc
 
 __Primary button__
 
-![btn-t](https://user-images.githubusercontent.com/33430653/84663086-f99d4480-af1c-11ea-88a7-43b0f35fb150.png)
+![btn p](https://user-images.githubusercontent.com/33430653/84663090-fa35db00-af1c-11ea-9c29-90dd78324fa1.png)
 
 Our primary button design has bigger bounding boxes and uses the primary and secondary colours from our colour scheme.
 
@@ -90,7 +90,7 @@ Our secondary button design has smaller bounding boxes and uses a dimmed colour 
 
 __Hover/focus state__
 
-![btn p](https://user-images.githubusercontent.com/33430653/84663090-fa35db00-af1c-11ea-9c29-90dd78324fa1.png)
+![btn-t](https://user-images.githubusercontent.com/33430653/84663086-f99d4480-af1c-11ea-88a7-43b0f35fb150.png)
 
 Our hover/focus design has an animation that changes the bounding box to indicate a focus on the text.
 
