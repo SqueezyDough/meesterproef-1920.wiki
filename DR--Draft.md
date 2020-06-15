@@ -10,3 +10,22 @@ They have asked us to research the OCR technology and built a new web app that i
 
 ### Proposed solution
 Our proposed solution can retrieve CMIs by scanning either the medicine name or registration number from the box. It uses a new data structure and ML to optimize performance and reliability.
+
+------
+
+### Colour scheme
+__Primary colour - #1D1EFF__ 
+
+__Secondary colour - #0EE8B7__
+
+__Tertiary colour - #EEEEEE__
+
+![Rectangle 106](https://user-images.githubusercontent.com/33430653/84658122-aecbfe80-af15-11ea-9e84-d97d544dd116.png)
+
+__Attention colour - #FF3F36__
+
+![Rectangle 107](https://user-images.githubusercontent.com/33430653/84658126-b1c6ef00-af15-11ea-9966-88f930f47a20.png)
+
+
+
+
