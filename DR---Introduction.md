@@ -1,0 +1,12 @@
+## Introduction
+### Problem definition
+#### History
+[De voorhoede](https://www.voorhoede.nl/nl/) has built an application for a client named Medkit that can scan barcodes to get information about a medicine. From testing, this solution wasn't fully reliable however. It can give false positives to the user. Because Consumer Medicine Information (CMI) leaflets contain sensitive information about medicine usage, CMIs should be accurate at all times. 
+
+#### The assignment
+Our client is looking for a better solution for their medicine scanner. They want to see if an application that uses Machine Learning (ML) or Deep Learning (DL) and Optical Character Recognition (OCR) gives more reliable results. 
+
+They have asked us to research the OCR technology and built a new web app that implements it, so both solutions can be compared. The web app can stay conceptual, meaning the web app must be functional so both solutions can be compared. Making it work for just 3-4 medicines is sufficient to answer this question. A large data set is not required.
+
+### Proposed solution
+Our solution scans
