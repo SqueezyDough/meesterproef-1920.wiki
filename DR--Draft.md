@@ -14,6 +14,9 @@ Our proposed solution can retrieve CMIs by scanning either the medicine name or 
 ------
 
 ### Colour scheme
+Our colour scheme should provide enough options to differentiate in hierarchy while still provide enough contrast when they are combined for people who have a form of colour blindness.
+
+
 __Primary colour - #1D1EFF__ 
 
 ![Rectangle 104](https://user-images.githubusercontent.com/33430653/84658104-a70c5a00-af15-11ea-8e6d-73cb37a5fb91.png)
