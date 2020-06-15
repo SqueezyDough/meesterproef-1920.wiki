@@ -9,4 +9,4 @@ Our client is looking for a better solution for their medicine scanner. They wan
 They have asked us to research the OCR technology and built a new web app that implements it, so both solutions can be compared. The web app can stay conceptual, meaning the web app must be functional so both solutions can be compared. Making it work for just 3-4 medicines is sufficient to answer this question. A large data set is not required.
 
 ### Proposed solution
-Our proposed solution can retrieve CMIs by scanning either the medicine name or registration number from the box. It uses a new data structure to optimize performance and reliability.
+Our proposed solution can retrieve CMIs by scanning either the medicine name or registration number from the box. It uses a new data structure and ML to optimize performance and reliability.
