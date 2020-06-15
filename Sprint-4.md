@@ -19,3 +19,6 @@
 - Store medicines in Local storage
 - Began with history notification. doesn't show the data yet
 - Presentation to De Voorhoede
+
+# Sunday
+- Finished offline history list
