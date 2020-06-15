@@ -37,7 +37,12 @@ __Attention colour - #FF3F36__
 
 ![Rectangle 107](https://user-images.githubusercontent.com/33430653/84658126-b1c6ef00-af15-11ea-9966-88f930f47a20.png)
 
-Used for error messages and buttons that require more attention before an action in initiated by the user, like aa delete action.
+Used for error messages and buttons that require more attention before an action in initiated by the user, like a delete action.
+
+------
+
+### Typography
+We wanted a clinic font that would be easy to read and wouldn't be associated with different art styles or (sub)cultures.
 
 
 
