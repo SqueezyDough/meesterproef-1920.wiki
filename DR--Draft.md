@@ -14,7 +14,7 @@ Our proposed solution can retrieve CMIs by scanning either the medicine name or 
 ------
 
 ### Colour scheme
-Our colour scheme should provide enough options to differentiate in hierarchy while still provide enough contrast when they are combined for people who have a form of colour blindness.
+Our colour scheme should provide enough options to differentiate in hierarchy while still providing enough contrast when they are combined for people who have a form of colour blindness.
 
 
 __Primary colour - #1D1EFF__ 
