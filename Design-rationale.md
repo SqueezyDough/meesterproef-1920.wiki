@@ -24,7 +24,7 @@ Medscan gives people the ability to retrieve crucial information about their med
 Medscan uses OCR (optical character recognition) in order to read text from an image, we then identify the usable words from the image which we can use to get a matching medicine
 from our dataset.
 
-------
+#
 
 ### Screens
 
@@ -59,7 +59,7 @@ these medicine when there is no Internet connection, this is really useful when 
 ![home-searchhistory](https://user-images.githubusercontent.com/19706066/84655101-a1f8dc00-af10-11ea-9e80-d73c46129646.png)
 </details>
 
-------
+#
 
 __Scanner page__
 
@@ -92,7 +92,7 @@ is not the main key word.
 ![scanner-rvg](https://user-images.githubusercontent.com/19706066/84655115-a45b3600-af10-11ea-8ff5-29189510e5ba.png)
 </details>
 
-------
+#
 
 __Overview page__
 
