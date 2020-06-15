@@ -27,6 +27,7 @@ from our dataset.
 ### Screens
 
 __Home screen__
+
 Based on the requirements we knew we had to have at least 2 kinds of inputs in order to be able to say that everyone can use the application to find their medicine.
 The main way of searching for your medicine would be scanning the medicine box either for the registration number or the name of the medicine, but not everyone has a
 camera on their device so we decided to also implement a manual search that uses a text box. On the home page we tell the user the different ways of retrieving their
@@ -57,6 +58,7 @@ these medicine when there is no Internet connection, this is really useful when 
 </details>
 
 __Scanner page__
+
 On the scanner page we give the user some information about getting the best result from the scanner, we tel them 4 ways to improve the result.
 * Make sure the name or registration number is clearly visible in the preview window
 * Make sure there is good lighting
@@ -87,6 +89,7 @@ is not the main key word.
 </details>
 
 __Overview page__
+
 On the overview page the user can manually search for their medicine by either filling in the registration number or the name of the medicine.
 
 <details>
