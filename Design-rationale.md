@@ -19,6 +19,8 @@ This project was build by 2 students during the web development minor 19-20 at t
 * [Leroy van Biljouw](https://github.com/SqueezyDough)
 * [Damian Veltkamp](https://github.com/damian1997)
 
+------
+
 ## Concept
 Medscan gives people the ability to retrieve crucial information about their medicine either by scanning the box or by manual searching for the medicine name or registration number.
 Medscan uses OCR (optical character recognition) in order to read text from an image, we then identify the usable words from the image which we can use to get a matching medicine
