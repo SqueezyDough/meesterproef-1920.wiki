@@ -50,7 +50,11 @@ We wanted a clinic font that would be easy to read and wouldn't be associated wi
 <details>
 <summary>See font styles</summary>
 
+#
+
 ![fonts](https://user-images.githubusercontent.com/33430653/84663122-03bf4300-af1d-11ea-9f00-49e776a7f3be.png)
+
+#
 
 __Headers - Avenir Next Md, 36px__
 Headers are blue to improve visual hierarchy.
