@@ -4,4 +4,87 @@ We've set up a relational database using MongoDB and Mongoose that enables us to
 ![](https://user-images.githubusercontent.com/33430653/84755393-e8f2da00-afc1-11ea-9d3c-8971211958a6.png)
 
 ### Medicines
+Medicines contain information about a specific medicine. We've added a property `confirmations` where we can keep track of how many times a medicine is searched for.
+
+### Clusters
+We've noticed that lots of medicines are practically the same, and only differ in brand or milligrams. These medicines are scattered throughout the database. If I wanted to get a list of all Paracetamol I have to search through the entire data set. We thought this could be improved if we would group them into __clusters__.
+
+#### What are clusters?
+Clusters are a collection of medicines that each have a cluster identifier. For example, Someone is looking for C1000 Paracetamol, 500 mg. Paracetamol here is the cluster identifier and contains all medicines with the name Paracetamol.
+
+#
+
+#### How clusters are created
+##### Creation
+Clusters are created from a list of all medicines. We've noticed that in 90% of cases the first word in the full name of a medicine, like `Paracetamol. 500mg`, is actually the name of the medicine. From this first word we create a unique list of cluster names. From this unique names list we first create empty clusters and fill the identifier property.
+
+#
+
+##### Cluster rules
+There are exceptions to this rule however. Some medicine names have the brand as the first word, for example `C1000 Paracetamol, 500mg` would create a cluster C1000. This is not what we want, so we added an extra check to get the preferred identifier when we detect `Paracetamol` in the name. To do this we created a JSON file that keeps track of brand names. 
+
+<details>
+<summary>Lets give an example</summary>
+
+In our medicine name we have `C1000 Paracetamol, 500 mg`. We search through the cluster rules JSON file if we see a subscription that's also in the name of the medicine. In this case the name has Paracetamol in it, so it will match the subscription of Paracetamol. We can now take the preferred identifier instead of `C1000 paracetamol`
+
+```
+{
+    "preferredIdentifier": "Paracetamol",
+    "subscriptions": [
+      "Paracetamol"
+    ]
+}
+```
+
+Lets add a new subscription to the example above to make this more clear. In our subscription list we also add `Paracetamal`. Notice the __o__ changed to an __a__.
+```
+{
+    "preferredIdentifier": "Paracetamol",
+    "subscriptions": [
+      "Paracetamol",
+      "Paracetamal"
+    ]
+}
+```
+I we would run this again, if we would see Paracetamal in the full name we can identify it as paracetamol by using the preferred identifier.
+
+Here is the full function, so you can see how it works in code. we don't want to add lots of code in our Design rationale, but we thought it would explain this subject better.
+```
+  const CLUSTER_RULES = JSON.parse(fs.readFileSync('./cluster-rules.json'))
+
+    // take first word
+    let identifier = fullname.split(' ')[0]
+
+    CLUSTER_RULES.forEach(rule => {
+      rule.subscriptions.forEach(subscription => {
+        // look if fullname includes the subscription and overwrite identifier
+        if (fullname.includes(subscription)) {
+          console.log(`Found rule: ${fullname} -> ${rule.preferredIdentifier} from subscription ${subscription}`)
+          identifier = rule.preferredIdentifier  
+        }
+      })
+    })
+
+    return identifier.toLowerCase()
+  },
+```
+</details>
+
+#
+
+##### Population
+All clusters have already been created an populated with the corresponding medicines. This is a very heavy process for the server to handle because it will try to match more than 18,000 medicines into over 4,000 clusters. This was done so the server doesn't need to do extra work on runtime.
+
+#
+
+#### Further optimization
+Grouping medicines into clusters gave us a big improvement in terms of the data structure. We've reduces the amount of items to search through from over 18,000 to a bit over 4,200 clusters, and this can be optimized even more.
+
+#
+
+### Buckets
+Buckets are a collection of clusters. Each bucket has a tier number. The tier number decides which bucket will be searched in first. Bucket tier 1 will be looked at first. When no matching cluster is found, it will search in the second bucket tier, etc.
+
+
 
