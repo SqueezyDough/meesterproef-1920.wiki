@@ -480,6 +480,8 @@ is not the one he/she is looking for.
 
 </details>
 
+#
+
 __Well trained model__
 In the second scenario we can say with more certainty that the highest ranked medicine is in fact the medicine that has been scanned so there is less importance of showing other results which
 can distract the user. The user can still make the choice to view other results by clicking on a button when the model's output is not correct.
