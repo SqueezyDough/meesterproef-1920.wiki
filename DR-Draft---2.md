@@ -85,7 +85,7 @@ To mitigate this problem, we've added a similarClusters property to each cluster
 
 This gives us a powerful tool when searching for a cluster name. When we find the `Paracetamol` cluster in our database we can do a second check if it has any other cluster that could also be the result that the user is looking for.
 
-Simply said, we cannot be certain that the best result is in fact the result that the user is looking for, so we choose to show other matching options as well. Because this is saved in the property `similarClusters`, we can do so quickly without having to find similar clusters on runtime. Again comparing cluster names takes a heavy load on the server, especially on Heroku, so we did all the work beforehand. Just to give you an insight that took about 10 minutes to populate clusters and find similar clusters.
+Simply said, we cannot be certain that the best result is in fact the result that the user is looking for, so we choose to show other matching options as well. Because this is saved in the property `similarClusters`, we can do so quickly without having to find similar clusters on runtime. Again comparing cluster names takes a heavy load on the server, especially on Heroku, so we did all the work beforehand. Just to give you an insight, that took about 10 minutes to populate clusters and find similar clusters, and we had to find a fix for saving the relations, because the database couldn't handle so many sequential writes.
 
 #
 
