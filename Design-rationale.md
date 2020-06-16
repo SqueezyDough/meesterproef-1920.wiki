@@ -534,3 +534,21 @@ can distract the user. The user can still make the choice to view other results 
 
 </details>
 
+------
+
+## Conclusion
+Our client wanted to find out if a web app that could retrieve CMIs using OCR would be more reliable. This questioned  can't be answered by us, because we lack the prototype that it should be compared with, but can make observations about the reliability and performance of our OCR implementation.
+
+### Improving reliability
+The most important finding is that OCR is not 100% reliable. It scans literally every character or word it will find with different levels of certainty. It will even find text that in images that does not contain text. A lot of logic needs to added to improve reliability. We've tried to improve reliability by creating a rich data structure where it is easy to suggest different medicines that are similar or match the user input. This gave us very reliable results. 
+
+### Context
+Other factors also play a role in terms of reliability. Text with low contrast, non-standard fonts, poor lighting, movement, bad camera quality, low frame rate and damaged packaging all play a role to how reliable the OCR output will be. Not everything can be solved with extra logic, since the environment and packaging plays an important role as well. Detecting poor conditions and adding feedback to the user about his environment is therefore very important. We give the user feedback when we can't find a string that matches our requirements to search in the data set.
+
+### Performance
+Implementing OCR and machine learning take a heavy load on both the server and the client. That's why we execute all the logic about binding and populating clusters beforehand. The client handles the OCR output, so the server won't have to handle OCR from hundreds of users.
+
+
+
+
+
