@@ -113,3 +113,97 @@ When the user has found their medicine they can click to view more information a
 
 ![overview-overlay](https://user-images.githubusercontent.com/19706066/84655268-f734ed80-af10-11ea-87b8-c2d43e0d43b4.png)
 </details>
+
+------
+
+## Design
+### Colour scheme
+Our colour scheme should provide enough options to differentiate in hierarchy while still providing enough contrast when they are combined for people who have a form of colour blindness.
+
+
+__Primary colour - #1D1EFF__ 
+
+![Rectangle 104](https://user-images.githubusercontent.com/33430653/84658104-a70c5a00-af15-11ea-8e6d-73cb37a5fb91.png)
+
+Used for primary headings and when elements get `hover` or `focus`.
+
+__Secondary colour - #0EE8B7__
+
+![Rectangle 105](https://user-images.githubusercontent.com/33430653/84659028-120a6080-af17-11ea-8830-95d9ff87fa24.png)
+
+Used for secondary buttons and as an accent colour to the primary colour.
+
+
+__Tertiary colour - #EEEEEE__
+
+![Rectangle 106](https://user-images.githubusercontent.com/33430653/84658122-aecbfe80-af15-11ea-9e84-d97d544dd116.png)
+
+Used for tertiary buttons and as a background colour for lower hierarchy elements
+
+__Attention colour - #FF3F36__
+
+![Rectangle 107](https://user-images.githubusercontent.com/33430653/84658126-b1c6ef00-af15-11ea-9966-88f930f47a20.png)
+
+Used for error messages and buttons that require more attention before an action in initiated by the user, like a delete action.
+
+------
+
+### Typography
+We wanted a clinic font that would be easy to read and wouldn't be associated with different art styles or (sub)cultures.
+
+<details>
+<summary>See font styles</summary>
+
+#
+
+![fonts](https://user-images.githubusercontent.com/33430653/84663122-03bf4300-af1d-11ea-9f00-49e776a7f3be.png)
+
+#
+
+__Headers - Avenir Next Md, 36px__
+Headers are blue to improve visual hierarchy.
+
+__Subheaders - Avenir Next Md, 24px__
+Subheaders are a bit smaller and black, but stand out from the body text
+
+__Body text - Avenir Next Regular, 19px__
+Body text is often 16px, but we want to make it slightly bigger to make it better readable for people who are visually impaired. 
+
+</details>
+
+#
+
+### Buttons
+In our button design we distinguish them between buttons that are relevant to scanning/searching medicines and buttons that perform an action on a found medicine.
+
+#
+
+#### Scanning/searching button design
+
+__Primary button__
+
+![btn p](https://user-images.githubusercontent.com/33430653/84663090-fa35db00-af1c-11ea-9c29-90dd78324fa1.png)
+
+Our primary button design has bigger bounding boxes and uses the primary and secondary colours from our colour scheme.
+
+__Secondary button__
+
+![btn-s](https://user-images.githubusercontent.com/33430653/84663089-fa35db00-af1c-11ea-9a21-124e4ab9dcfe.png)
+
+Our secondary button design has smaller bounding boxes and uses a dimmed colour scheme
+
+__Hover/focus state__
+
+![btn-t](https://user-images.githubusercontent.com/33430653/84663086-f99d4480-af1c-11ea-88a7-43b0f35fb150.png)
+
+Our hover/focus design has an animation that changes the bounding box to indicate a focus on the text.
+
+#
+
+#### Default button design
+
+![default-buttons](https://user-images.githubusercontent.com/33430653/84663071-f43ffa00-af1c-11ea-8588-af92a598d115.png)
+
+Our default buttons fit a more traditional form factor to indicate basic usage like requesting more information about a medicine.
+
+#
