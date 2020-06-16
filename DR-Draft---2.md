@@ -47,7 +47,7 @@ Lets add a new subscription to the example above to make this more clear. In our
     ]
 }
 ```
-I we would run this again, if we would see Paracetamal in the full name we can identify it as paracetamol by using the preferred identifier.
+I we would run this again, if we would see Paracetamal in the full name we can identify it as paracetamol by using the preferred identifier. All brand names are filtered out, using this method.
 
 Here is the full function, so you can see how it works in code. we don't want to add lots of code in our Design rationale, but we thought it would explain this subject better.
 ```
@@ -74,16 +74,28 @@ Here is the full function, so you can see how it works in code. we don't want to
 #
 
 ##### Population
-All clusters have already been created an populated with the corresponding medicines. This is a very heavy process for the server to handle because it will try to match more than 18,000 medicines into over 4,000 clusters. This was done so the server doesn't need to do extra work on runtime.
+All clusters have already been created an populated with the corresponding medicines. This is a very heavy process for the server to handle, because it will try to match more than 18,000 medicines into over 4,000 clusters. This was done so the server doesn't need to do extra work on runtime.
+
+#
+
+#### Similar clusters
+We know from testing with the OCR that its output can not be 100% relied upon. Even when it tells you it is 100% certain, it still can see an i as an l. Simply said, __when someone tells you he/she is 100% certain about something, it doesn't mean it it therefore true__. It is a perception of reality and therefore inherently subjective. That also applies to our OCR and that's also why all our output to the user is __suggestive__ and not definite.
+
+To mitigate this problem, we've added a similarClusters property to each cluster. When creating the clusters, we look if a cluster name also looks like another cluster name. If they are 60% comparable, they add relations to each other. This creates a network of clusters that have similar names.
+
+This gives us a powerful tool when searching for a cluster name. When we find the `Paracetamol` cluster in our database we can do a second check if
 
 #
 
 #### Further optimization
-Grouping medicines into clusters gave us a big improvement in terms of the data structure. We've reduces the amount of items to search through from over 18,000 to a bit over 4,200 clusters, and this can be optimized even more.
+Grouping medicines into clusters gave us a big improvement in terms of the data structure. We've reduces the amount of items to search through from 18,400 to 4,200 clusters, and this can be optimized even more. 
+
+Currently we use the cluster rules file to filter brand names. This is handwork and therefore not optimal. It would be better to link this with an external API that we can search through to get the cluster identifier. 
 
 #
 
 ### Buckets
+Buckets are a conceptual model we've explored to optimize the 
 Buckets are a collection of clusters. Each bucket has a tier number. The tier number decides which bucket will be searched in first. Bucket tier 1 will be looked at first. When no matching cluster is found, it will search in the second bucket tier, etc.
 
 
