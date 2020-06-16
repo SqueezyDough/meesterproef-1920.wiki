@@ -97,7 +97,7 @@ Currently we use the cluster rules file to filter brand names. This is handwork 
 #
 
 ### Buckets
-Buckets are a conceptual model we've explored to optimize the search time even more. Buckets are a collection of clusters. Each bucket has a tier number. The tier number decides which bucket will be searched in first. Bucket tier 1 will be looked at first. When no matching cluster is found, it will search in the second bucket tier, etc. 
+Buckets is a conceptual model we've explored to optimize the search time even more. Buckets are a collection of clusters. Each bucket has a tier number. The tier number decides which bucket will be searched in first. Bucket tier 1 will be looked at first. When no matching cluster is found, it will search in the second bucket tier, etc. 
 
 Every bucket has a fixed amount of records it can hold. By design, the first bucket is the smallest and every bucket after grow in size exponentially. That means that the first bucket will also be the fastest to search through.
 
