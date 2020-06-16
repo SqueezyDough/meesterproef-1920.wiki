@@ -548,6 +548,9 @@ Other factors also play a role in terms of reliability. Text with low contrast, 
 ### Performance
 Implementing OCR and machine learning take a heavy load on both the server and the client. That's why we execute all the logic about binding and populating clusters beforehand. The client handles the OCR output, so the server won't have to handle OCR from hundreds of users. The bucketing system can be added when the data set increases is size to improve performance further. 
 
+### Client feedback
+We presented our work last Friday (12th of June) to the entire Voorhoede team. Summing up there response and the feedback we've got from Frank the last couple of weeks we think they are satisfied and we have made a valuable application that can be used the compare both solutions (barcode scanner and OCR scanner).
+
 
 
 
