@@ -452,7 +452,10 @@ To enhance the performance of our application we made sure to minify all our CSS
 ##
 __Search history__
 
-### Nice to haves
+------
+
+## Nice to haves
 * Mobile support for camera stream
 
+------
 
