@@ -83,7 +83,9 @@ We know from testing with the OCR that its output can not be 100% relied upon. E
 
 To mitigate this problem, we've added a similarClusters property to each cluster. When creating the clusters, we look if a cluster name also looks like another cluster name. If they are 60% comparable, they add relations to each other. This creates a network of clusters that have similar names.
 
-This gives us a powerful tool when searching for a cluster name. When we find the `Paracetamol` cluster in our database we can do a second check if
+This gives us a powerful tool when searching for a cluster name. When we find the `Paracetamol` cluster in our database we can do a second check if it has any other cluster that could also be the result that the user is looking for.
+
+Simply said, we cannot be certain that the best result is in fact the result that the user is looking for, so we choose to show other matching options as well. Because this is saved in the property `similarClusters`, we can do so quickly without having to find similar clusters on runtime. Again comparing cluster names takes a heavy load on the server, especially on Heroku, so we did all the work beforehand. Just to give you an insight that took about 10 minutes to populate clusters and find similar clusters.
 
 #
 
