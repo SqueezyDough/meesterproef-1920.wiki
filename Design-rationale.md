@@ -498,7 +498,7 @@ We conclude that the OCR technology is a good solution and can enhance De Voorho
 #
 
 ### Buckets
-In our spare time we either had the choice of implementing the offline feature or the bucketing system. We ultimately decided that the bucketing system wouldn't check anymore boxes in terms
+In our spare time we had the choice of implementing, either the offline feature, or the bucketing system. We ultimately decided that the bucketing system wouldn't check anymore boxes in terms
 of code complexity and we thought it was better to focus on UI improvements. The cluster system already gave us a significant improvement in terms of performance than we originally thought. This means that the implementation of the bucketing system
 wouldn't increase the performance that much anymore. However when the dataset grows in size the bucketing system should be a good improvement to optimize performance.
 
