@@ -539,7 +539,7 @@ can distract the user. The user can still make the choice to view other results 
 ## Conclusion
 Our client wanted to find out if a web app that could retrieve CMIs using OCR would be more reliable. This question can't be answered by us, because we lack the prototype that it should be compared with, but can make observations about the reliability and performance of our own OCR implementation.
 
-### Improving reliability
+### Reliability
 The most important finding is that OCR is not 100% reliable. It scans literally every character or word it will find with different levels of certainty. It will even find text that in images that does not contain text. A lot of logic needs to added to improve reliability. We've tried to improve reliability by creating a rich data structure where it is easy to suggest different medicines that are similar or match the user input and define requirements for when we will try to find a matching cluster. This gave us very reliable results in the end. 
 
 ### Context
