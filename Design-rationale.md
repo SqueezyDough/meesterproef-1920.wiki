@@ -384,6 +384,10 @@ The first bucket tier provides a clear and small data set of most searched items
 
 ------
 
+### Data Life Cycle
+
+------
+
 ### Flow charts
 In these flow charts we will show the procces of recognising either a name or a registration number and returning a medicine when scanning a medicine box.
 The round cornered squares in the flow chart are refrences to the flow chart for that specific module.
