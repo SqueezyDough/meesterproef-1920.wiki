@@ -460,15 +460,15 @@ __Search history__
 ------
 
 ## Recommendations
-__Buckets__
+### Buckets
 In our spare time we either had the choice of implementing the offline feature or the bucketing system. We ultimately decided that the bucketing system wouldn't check anymore boxes in terms
 of code complexity and we thought it was better to focus on UI improvements. The cluster system already gave us a significant improvement in terms of performance than we originally thought. This means that the implementation of the bucketing system
 wouldn't increase the performance that much anymore. However when the dataset grows in size the bucketing system should be a good improvement to optimize performance.
 
-__Result views__
+### Result views
 In the designing phase we designed for 2 scenarios. The first scenario is when the model is not yet completely trained, the second scenario is when the model is trained properly and can return precise information.
 
-### Untrained model
+__Untrained model__
 We recommend to use the view that displays all the information for the first scenario, we think this is the best option because we are not completely sure that the highest ranked medicine is in fact the medicine that
 has been scanned by the user. Because we are not sure about the output of the model we think showing all the other options to the user directly will make the user more aware of the fact that there is a possibility that the highest ranked medicine
 is not the one he/she is looking for.
@@ -476,16 +476,18 @@ is not the one he/she is looking for.
 <details>
 <summary>View display all information</summary>
 
-TODO IMAGE
+![list-1](https://user-images.githubusercontent.com/33430653/84772896-e43b1f80-afdb-11ea-961a-bdda78cc82d5.png)
+
 </details>
 
-### Well trained model
+__Well trained model__
 In the second scenario we can say with more certainty that the highest ranked medicine is in fact the medicine that has been scanned so there is less importance of showing other results which
 can distract the user. The user can still make the choice to view other results by clicking on a button when the model's output is not correct.
 
 <details>
 <summary>View progressive disclosure</summary>
 
-TODO IMAGE
+![list-2](https://user-images.githubusercontent.com/33430653/84772902-e7361000-afdb-11ea-9b15-995fb472cc96.png)
+
 </details>
 
