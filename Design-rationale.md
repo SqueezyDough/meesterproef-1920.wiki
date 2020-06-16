@@ -469,6 +469,7 @@ wouldn't increase the performance that much anymore. However when the dataset gr
 In the designing phase we designed for 2 scenarios. The first scenario is when the model is not yet completely trained, the second scenario is when the model is trained properly and can return precise information.
 
 __Untrained model__
+
 We recommend to use the view that displays all the information for the first scenario, we think this is the best option because we are not completely sure that the highest ranked medicine is in fact the medicine that
 has been scanned by the user. Because we are not sure about the output of the model we think showing all the other options to the user directly will make the user more aware of the fact that there is a possibility that the highest ranked medicine
 is not the one he/she is looking for.
@@ -483,6 +484,7 @@ is not the one he/she is looking for.
 #
 
 __Well trained model__
+
 In the second scenario we can say with more certainty that the highest ranked medicine is in fact the medicine that has been scanned so there is less importance of showing other results which
 can distract the user. The user can still make the choice to view other results by clicking on a button when the model's output is not correct.
 
