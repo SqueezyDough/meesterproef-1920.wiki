@@ -277,7 +277,12 @@ Used as our OCR.
 ### Entity Relationship Diagram (ERD)
 We've set up a relational database using MongoDB and Mongoose that enables us to create a richer data structure than was possible with a simple JSON file stored on the server. We've added 2 extra collections beside medicines to optimize the lookup speed and improve reliability.
 
+<details>
+<summary>See ERD</summary>
+
 ![](https://user-images.githubusercontent.com/33430653/84755393-e8f2da00-afc1-11ea-9d3c-8971211958a6.png)
+</details>
+
 
 #### Medicines
 Medicines contain information about a specific medicine. We've added a property `confirmations` where we can keep track of how many times a medicine is searched for.
@@ -387,10 +392,10 @@ The first bucket tier provides a clear and small data set of most searched items
 ### Data Life Cycle
 
 <details>
-</summary>See chart</summary>
+<summary>See diagram</summary>
 
 ![](https://user-images.githubusercontent.com/33430653/84509290-c57b1700-acc3-11ea-8bc8-447721836c55.png)
-<details>
+</details>
 ------
 
 ### Flow charts
