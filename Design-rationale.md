@@ -546,7 +546,9 @@ The most important finding is that OCR is not 100% reliable. It scans literally 
 Other factors also play a role in terms of reliability. Text with low contrast, non-standard fonts, poor lighting, movement, bad camera quality, low frame rate and damaged packaging all play a role to how reliable the OCR output will be. Not everything can be solved with extra logic, since the environment and packaging plays an important role as well. Detecting poor conditions and adding feedback to the user about his environment is therefore very important. We give the user feedback when we can't find a string that matches our requirements to search in the data set.
 
 ### Performance
-Implementing OCR and machine learning take a heavy load on both the server and the client. That's why we execute all the logic about binding and populating clusters beforehand. The client handles the OCR output, so the server won't have to handle OCR from hundreds of users.
+Implementing OCR and machine learning take a heavy load on both the server and the client. That's why we execute all the logic about binding and populating clusters beforehand. The client handles the OCR output, so the server won't have to handle OCR from hundreds of users. The bucketing system can be added when the data set increases is size to improve performance further. 
+
+
 
 
 
