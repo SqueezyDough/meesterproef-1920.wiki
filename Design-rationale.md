@@ -227,3 +227,47 @@ For our favicon we had limited space so we decided to only display the letter M 
 
 ![favicon](https://user-images.githubusercontent.com/19706066/84660054-98737200-af18-11ea-8238-1ab79d50087d.png)
 </details>
+
+------
+
+## Application
+### Technologies used
+__Algoliasearch__
+
+Used for search functionality, implemented inside the overview page and scanner page when scanning registration number.
+##
+__Express__
+
+Used as our node backend server.
+##
+__Express-handlebars__
+
+Used as our serverside rendering template engine.
+##
+__Handlebars__
+
+Used to compile html templates to send as response value.
+##
+__Mongodb__
+
+Used as our database where we store medicines and compile medicines into clusters.
+##
+__Mongoose__
+
+Used to do object modeling for our mongo database.
+##
+__String similarity__
+
+Used to check for similarities in strings to get a best match.
+##
+__Mustache__
+
+Used as a client side template engine that renders medicine history cards even when the user has no Internet connection.
+##
+__Gulp__
+
+Used as a compiler for SASS, JS and HTML.
+##
+__Tesseract__
+
+Used as our OCR.
