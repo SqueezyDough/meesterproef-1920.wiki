@@ -475,10 +475,34 @@ __Search history__
 ------
 
 ## Recommendations
+### OCR
+De Voorhoede asked us to explore the possibility of implementing a OCR to improve their application that they are building for a client.
+Our conclusion is that the OCR can be a good solution but is not always giving you the result that you want.
+
+__Registration number detection__
+
+We think that OCR is perfect for scanning the registration number of a medicine because these registration numbers are always printed with a sans serif good readable font. The OCR can detect the registration
+number with a high certainty.
+
+__Name detection__
+
+Detecting a name is a lot more difficult because these are not always printed with a good readable font and is not always highly contrasting with its background. The name detection
+is a good alternative for when the registration number of a medicine has been scratched and thus is unreadable but name detection shouldn't be advertised as the main way of getting the medicine information.
+
+__OCR conclusion__
+In the most optimal scenario we think it should be possible to scan any side of the box and getting the correct information, this includes scanning the box by name, registration number and barcode.
+Scanning the registration number is by far the most reliable because of the standard font it is printed in and therefore should be advertised as the main way of scanning to retrieve information about a medicine.
+
+We conclude that the OCR technology is a good solution and can enhance De Voorhoede's project.
+
+#
+
 ### Buckets
 In our spare time we either had the choice of implementing the offline feature or the bucketing system. We ultimately decided that the bucketing system wouldn't check anymore boxes in terms
 of code complexity and we thought it was better to focus on UI improvements. The cluster system already gave us a significant improvement in terms of performance than we originally thought. This means that the implementation of the bucketing system
 wouldn't increase the performance that much anymore. However when the dataset grows in size the bucketing system should be a good improvement to optimize performance.
+
+#
 
 ### Result views
 In the designing phase we designed for 2 scenarios. The first scenario is when the model is not yet completely trained, the second scenario is when the model is trained properly and can return precise information.
