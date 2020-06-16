@@ -79,7 +79,7 @@ All clusters have already been created an populated with the corresponding medic
 #
 
 #### Similar clusters
-We know from testing with the OCR that its output can not be 100% relied upon. Even when it tells you it is 100% certain, it still can see an i as an l. Simply said, __when someone tells you he/she is 100% certain about something, it doesn't mean it it therefore true__. It is a perception of reality and therefore inherently subjective. That also applies to our OCR and that's also why all our output to the user is __suggestive__ and not definite.
+We know from testing with the OCR that its output can not be 100% relied upon. Even when it tells you it is 100% certain, it still can see an i as an l. Simply said, __when someone tells you he/she is 100% certain about something, it doesn't mean it is therefore true__. It is a perception of reality and therefore inherently subjective. That also applies to our OCR and that's also why all our output to the user is __suggestive__ and not definite.
 
 To mitigate this problem, we've added a similarClusters property to each cluster. When creating the clusters, we look if a cluster name also looks like another cluster name. If they are 60% comparable, they add relations to each other. This creates a network of clusters that have similar names.
 
