@@ -97,11 +97,11 @@ is not the main key word.
 
 __Name detection__
 
-![name-detection](https://user-images.githubusercontent.com/33430653/84899077-7a3c7c00-b0a8-11ea-897d-73c750042bbc.gif)
+![name-detection-v2](https://user-images.githubusercontent.com/33430653/84899813-78bf8380-b0a9-11ea-8685-aa90c101d5a3.gif)
 
 __Registration number detection__
 
-![code-detection (1)](https://user-images.githubusercontent.com/33430653/84899089-7dd00300-b0a8-11ea-9dc8-99a1bb46b5b8.gif)
+![code-detection-v2](https://user-images.githubusercontent.com/33430653/84899793-72310c00-b0a9-11ea-9fe6-d604680a2885.gif)
 
 __Additional words__
 
