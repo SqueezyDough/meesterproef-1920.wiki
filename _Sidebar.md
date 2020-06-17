@@ -1,7 +1,7 @@
 # Documentation
 - [Debriefing](https://github.com/SqueezyDough/meesterproef-1920/wiki/Debriefing)
 - [User scenario](https://github.com/SqueezyDough/meesterproef-1920/wiki/User-scenario)
-- [Design retionale](https://github.com/SqueezyDough/meesterproef-1920/wiki/Design-rationale)
+- [Design rationale](https://github.com/SqueezyDough/meesterproef-1920/wiki/Design-rationale)
 
 ##### External documentation
 - [Plan of requirements](https://github.com/damian1997/meesterproef-1920/wiki/Plan-of-requirements)
