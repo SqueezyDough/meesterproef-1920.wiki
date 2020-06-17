@@ -45,7 +45,7 @@ medicine information and that previously viewed medicines can be seen even when 
 <details>
 <summary>Home screen zero state</summary>
 
-![home](https://user-images.githubusercontent.com/19706066/84655105-a2917280-af10-11ea-8d4e-137d7ae4f6b8.png)
+<img src="https://user-images.githubusercontent.com/33430653/84889533-4dcd3380-b099-11ea-8554-952c835b9302.gif" alt="home" width="100%"/>
 </details>
 
 When a user has disabled their javascript we notify the user that he is not able to use the scanner because this is all written with clientside javascript, we give the user a link
