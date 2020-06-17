@@ -1,4 +1,10 @@
 ## Introduction
+### debrief
+Our [Debrief](https://github.com/damian1997/meesterproef-1920/wiki/Plan-of-requirements)
+
+### Plan of requirements
+Our [Plan of requirements](https://github.com/damian1997/meesterproef-1920/wiki/Plan-of-requirements)
+
 ### Problem definition
 #### History
 [De voorhoede](https://www.voorhoede.nl/nl/) has built an application for a client that can scan barcodes to get information about a medicine. From testing, this solution wasn't fully reliable. It can give false positives to the user. Because Consumer Medicine Information (CMI) leaflets contain sensitive information about medicine usage, CMIs should be accurate at all times. 
