@@ -1,5 +1,6 @@
 ## Table of contents
 - [Introduction](#Introduction)
+    - [External documentation](#External-documentation)
     - [Problem definition](#Problem-definition)
     - [Proposed solution](#Proposed-solution)
 - [Team](#Team)
