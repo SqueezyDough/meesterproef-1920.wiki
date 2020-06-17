@@ -12,7 +12,7 @@
     - [Logo](#Logo)
 - [Application](#Application)
     - [Technologies used](#Technologies-used)
-    - [Entity Relationship Diagram](#Entity-Relationship-Diagram-(ERD))
+    - [Entity Relationship Diagram](#Entity-Relationship-Diagram)
     - [Data Life Cycle Diagram](#Data-Life-Cycle-Diagram)
     - [Flow charts](#Flow-charts)
     - [Additional features](#Additional-features)
@@ -21,9 +21,9 @@
 - [Recommendations](#Recommendations)
     - [OCR](#OCR)
     - [Buckets](#Buckets)
-    - [Result views](#Result views)
+    - [Result views](#Result-views)
 - [Conclusion](#Conclusion)
-    - [Reliability](##Reliability)
+    - [Reliability](#Reliability)
     - [Context](#Context)
     - [Performance](#Performance)
     - [Client feedback](#Client-feedback)
@@ -322,7 +322,7 @@ Used as our OCR.
 
 ------
 
-### Entity Relationship Diagram (ERD)
+### Entity Relationship Diagram
 We've set up a relational database using MongoDB and Mongoose that enables us to create a richer data structure than was possible with a simple JSON file stored on the server. We've added 2 extra collections beside medicines to optimize the lookup speed and improve reliability.
 
 <details>
