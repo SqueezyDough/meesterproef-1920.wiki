@@ -474,6 +474,12 @@ __Minification__
 
 To enhance the performance of our application we made sure to minify all our CSS, Javascript and HTML. This reduces our bundle size thus making the time to load less.
 
+##
+
+### Privacy
+Our application does not save any user data on the server, nor does it save data about the user in our database. The only thing that gets saved is previously viewed medicine’s, these are stored in
+the user’s local storage of their client, this is therefore not readable by anyone else and is secure.
+
 ------
 
 ## Nice to haves
