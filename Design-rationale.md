@@ -1,3 +1,34 @@
+## Table of contents
+- [Introduction](#Introduction)
+    - [Problem definition](#Problem-definition)
+    - [Proposed solution](#Proposed-solution)
+- [Team](#Team)
+- [Concept](#Concept)
+    -[Screens](#Screens)
+- [Design](#Design)
+    - [Colour scheme](#Colour-scheme)
+    - [Typography](#Typography)
+    - [Buttons](#Buttons)
+    - [Logo](#Logo)
+- [Application](#Application)
+    - [Technologies used](#Technologies-used)
+    - [Entity Relationship Diagram](#Entity-Relationship Diagram-(ERD))
+    - [Data Life Cycle Diagram](#Data-Life-Cycle-Diagram)
+    - [Flow charts](#Flow-charts)
+    - [Additional features](#Additional-features)
+    - [Privacy](#Privacy)
+- [Nice to haves](#Nice-to-haves)
+- [Recommendations](#Recommendations)
+    - [OCR](#OCR)
+    - [Buckets](#Buckets)
+    - [Result views](#Result views)
+- [Conclusion](#Conclusion)
+    - [Reliability](##Reliability)
+    - [Context](#Context)
+    - [Performance](#Performance)
+    - [Client feedback](#Client-feedback)
+
+
 ## Introduction
 ### External documentation
 - [Debriefing](https://github.com/SqueezyDough/meesterproef-1920/wiki/Debriefing)
@@ -151,7 +182,6 @@ __Secondary colour - #0EE8B7__
 
 Used for secondary buttons and as an accent colour to the primary colour.
 
-
 __Tertiary colour - #EEEEEE__
 
 ![Rectangle 106](https://user-images.githubusercontent.com/33430653/84658122-aecbfe80-af15-11ea-9e84-d97d544dd116.png)
@@ -300,7 +330,6 @@ We've set up a relational database using MongoDB and Mongoose that enables us to
 
 ![](https://user-images.githubusercontent.com/33430653/84755393-e8f2da00-afc1-11ea-9d3c-8971211958a6.png)
 </details>
-
 
 #### Medicines
 Medicines contain information about a specific medicine. We've added a property `confirmations` where we can keep track of how many times a medicine is searched for.
