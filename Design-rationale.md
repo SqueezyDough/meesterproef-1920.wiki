@@ -397,6 +397,15 @@ The first bucket tier provides a clear and small data set of most searched items
 ![](https://user-images.githubusercontent.com/33430653/84509290-c57b1700-acc3-11ea-8bc8-447721836c55.png)
 </details>
 
+#### Client function
+
+| Name | Trigger | Function |
+| ------------- |:-------------:| -----:|
+|  | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
+
+
 ------
 
 ### Flow charts
