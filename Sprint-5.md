@@ -8,4 +8,5 @@
 ## Wednesday
 - Made gifs for homepage
 - Fixed sw bug where it would try to cahce cdn script
+- minified HTML
 - DR and Readme are pretty much done
