@@ -404,9 +404,9 @@ The first bucket tier provides a clear and small data set of most searched items
 | nameDetectionHandler | When the user scans a medicine by name | Validates name, send it to the server and outputs the result |
 | registrationNumberHandler | When the user scans a medicine by registration number | Validates registration number, send it to the server and outputs the result |
 | appendTesseractOutput | When it receives a response from the server | Display the result that has been scanned by tesseract |
+| appendMedicineCards | When it receives a response from the server | Append medicine cards
+| appendLoadingState | When the OCR output is validated | Appends the loading state
 | removeLoadingState | When it receives a response from the server | Removes the loading state
-
-
 
 #### Server functions
 
@@ -577,7 +577,6 @@ Implementing OCR and machine learning take a heavy load on both the server and t
 
 ### Client feedback
 We presented our work last Friday (12th of June) to the entire Voorhoede team. Summing up there response and the feedback we've got from Frank the last couple of weeks we think they are satisfied and we have made a valuable application that can be used the compare both solutions (barcode scanner and OCR scanner).
-
 
 
 
