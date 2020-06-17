@@ -45,7 +45,7 @@ medicine information and that previously viewed medicines can be seen even when 
 <details>
 <summary>Home screen zero state</summary>
 
-<img src="https://user-images.githubusercontent.com/33430653/84889533-4dcd3380-b099-11ea-8554-952c835b9302.gif" alt="home" width="100%"/>
+![home](https://user-images.githubusercontent.com/33430653/84889533-4dcd3380-b099-11ea-8554-952c835b9302.gif")
 </details>
 
 When a user has disabled their javascript we notify the user that he is not able to use the scanner because this is all written with clientside javascript, we give the user a link
@@ -54,7 +54,8 @@ to the information he needs in order to turn on his javascript or the ability to
 <details>
 <summary>Home screen javascript disabled</summary>
 
-![home-nojs](https://user-images.githubusercontent.com/19706066/84655092-9f968200-af10-11ea-8cb1-62c30f3ea9b7.png)
+![no-js](https://user-images.githubusercontent.com/33430653/84891388-14e28e00-b09c-11ea-9f37-65a6b83851d3.gif)
+
 </details>
 
 After retrieving the information about a medicine the medicine will be stored in local storage of the user so the user can easily look back at its search history and even look up
