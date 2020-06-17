@@ -450,7 +450,7 @@ Medicines that the user has searched for are stored in local storage, so the use
 ##
 __Caching__
 
-We are caching html files, css and fonts because these files won't change quickly and improve performance by a lot. We are also caching javascript files to still being able too keep the enhancements when the user is offline.
+We are caching html files, css and fonts because these files won't change quickly and improve performance by a lot. We are also caching javascript files to still be able too keep the enhancements when the user is offline.
 
 ##
 __Offline support__
