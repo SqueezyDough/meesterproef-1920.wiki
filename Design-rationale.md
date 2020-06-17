@@ -64,7 +64,7 @@ these medicine when there is no Internet connection, this is really useful when 
 <details>
 <summary>Home with search history</summary>
 
-![home-searchhistory](https://user-images.githubusercontent.com/19706066/84655101-a1f8dc00-af10-11ea-9e80-d73c46129646.png)
+![home-searchhistory](https://user-images.githubusercontent.com/33430653/84892649-3d6b8780-b09e-11ea-90be-f5194403ac5e.gif)
 </details>
 
 #
