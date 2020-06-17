@@ -95,7 +95,19 @@ is not the main key word.
 <details>
 <summary>Scanner page scanned text</summary>
 
+__Name detection__
+
+![name-detection](https://user-images.githubusercontent.com/33430653/84899077-7a3c7c00-b0a8-11ea-897d-73c750042bbc.gif)
+
+__Registration number detection__
+
+![code-detection (1)](https://user-images.githubusercontent.com/33430653/84899089-7dd00300-b0a8-11ea-9dc8-99a1bb46b5b8.gif)
+
+__Additional words__
+
 ![scanner-additionalwords](https://user-images.githubusercontent.com/19706066/84655109-a3c29f80-af10-11ea-8bbc-0896f0319999.png)
+
+__Results__
 
 ![scanner-rvg](https://user-images.githubusercontent.com/19706066/84655115-a45b3600-af10-11ea-8ff5-29189510e5ba.png)
 </details>
