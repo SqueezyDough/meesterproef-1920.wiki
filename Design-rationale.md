@@ -1,9 +1,7 @@
 ## Introduction
-### debrief
-Our [Debrief](https://github.com/damian1997/meesterproef-1920/wiki/Plan-of-requirements)
-
-### Plan of requirements
-Our [Plan of requirements](https://github.com/damian1997/meesterproef-1920/wiki/Plan-of-requirements)
+### External documentation
+- [Debriefing](https://github.com/SqueezyDough/meesterproef-1920/wiki/Debriefing)
+- [Plan of requirements](https://github.com/damian1997/meesterproef-1920/wiki/Plan-of-requirements)
 
 ### Problem definition
 #### History
