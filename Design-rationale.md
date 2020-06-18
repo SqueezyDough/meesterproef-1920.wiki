@@ -14,7 +14,7 @@
 - [Application](#Application)
     - [Technologies used](#Technologies-used)
     - [Data](#Data)
-    - [Data Life Cycle Diagram](#Data-Life-Cycle-Diagram)
+    - [Data Life Cycle](#Data-Life-Cycle)
     - [Flow charts](#Flow-charts)
     - [Additional features](#Additional-features)
     - [Privacy](#Privacy)
@@ -470,7 +470,7 @@ This data is only stored on the users local machine. We do not send any of this 
 
 ------
 
-### Data Life Cycle Diagram
+### Data Life Cycle
 
 <details>
 <summary>See diagram</summary>
@@ -528,6 +528,20 @@ The round cornered squares in the flow chart are refrences to the flow chart for
 
 ------
 
+### Service worker
+This app is perfect to still be able to fetch information about your medicines in environments where you can't rely on (fast) internet. With our service worker users can still view their search history and we've got further ideas to allow for offline searching. Our service worker enables this while also drastically improve the load times of our web app.
+
+__Caching__
+
+We are caching html files, css and fonts because these files won't change quickly and improve performance by a lot. We are also caching javascript files to still be able to keep the enhancements when the user is offline.
+
+##
+__Offline support__
+
+Users can still access their history when they don't have an internet connection. We've used a client side template engine to render the data dynamically from the users local storage. The user can also still interact with the medicines from their history, like clicking on it to see the details or removing an item form the history list. We have done this by caching all necessary script files and saving the medicine information in local storage itself, so we can show it without having to fetch it again from the API (for which internet would be required). 
+
+We've hidden the medicine details on the homepage itself, so the user doesn't need to go to another page. Internet might be required if that other page was not cached yet, giving the user a dead link when offline, so storing it on the homepage (which is always in the cache when the site loads) fixed this problem.
+
 ### Additional features
 
 __Manual search__
@@ -546,18 +560,6 @@ decide to download our application to their homescreen.
 __Search history__
 
 Medicines that the user has searched for are stored in local storage, so the user doesn't need to scan the same medicine over and over again to find information about the same medicine. This was a wish the client had.
-
-##
-__Caching__
-
-We are caching html files, css and fonts because these files won't change quickly and improve performance by a lot. We are also caching javascript files to still be able to keep the enhancements when the user is offline.
-
-##
-__Offline support__
-
-Users can still access their history when they don't have an internet connection. We've used a client side template engine to render the data dynamically from the users local storage. The user can also still interact with the medicines from their history, like clicking on it to see the details or removing an item form the history list. We have done this by caching all necessary script files and saving the medicine information in local storage itself, so we can show it without having to fetch it again from the API (for which internet would be required). 
-
-We've hidden the medicine details on the page itself, so the user doesn't need to go to another page. Internet might be required if that other page was not cached yet, giving the user a dead link when offline, so storing it on the homepage (which is always in the cache when the site loads) fixed this problem.
 
 ##
 __No js mode__
