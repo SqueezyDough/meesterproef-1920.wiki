@@ -586,6 +586,9 @@ the user’s local storage of their client, this is therefore not readable by an
 * Add some extra polishing to the UI
 * Search through most popular medicines when offline using the 1st bucket tier
 * Upload image if camera is not available
+* Update algolia using db hooks
+* User consent when saving medicines on local machines
+* Custom popup when trying to access the camera
 
 ------
 
