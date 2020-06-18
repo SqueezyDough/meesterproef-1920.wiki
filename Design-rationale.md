@@ -5,7 +5,7 @@
     - [Proposed solution](#Proposed-solution)
 - [Team](#Team)
 - [Concept](#Concept)
-    -[Screens](#Screens)
+    - [Screens](#Screens)
 - [Design](#Design)
     - [Colour scheme](#Colour-scheme)
     - [Typography](#Typography)
