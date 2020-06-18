@@ -18,6 +18,7 @@
     - [Flow charts](#Flow-charts)
     - [Additional features](#Additional-features)
     - [Privacy](#Privacy)
+    - [Accessibility](#Accessibility)
 - [Nice to haves](#Nice-to-haves)
 - [Recommendations](#Recommendations)
     - [OCR](#OCR)
