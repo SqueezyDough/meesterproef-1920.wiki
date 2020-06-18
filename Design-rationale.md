@@ -560,6 +560,12 @@ We've hidden the medicine details on the homepage itself, so the user doesn't ne
 
 If we had more time we could also save the items from the first bucket tier to allow for offline searching for the most popular items.
 
+##
+
+__Installation__
+
+Our __PWA__ can be installed on the users device and is fully functional including the offline features.
+
 ------
 
 ### Additional features
