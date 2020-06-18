@@ -581,6 +581,39 @@ the user’s local storage of their client, this is therefore not readable by an
 
 ------
 
+### Accessibility
+One of the goals of this project was to make the application accessible for everyone, during the building of this application we tested the accessibility multiple times to make sure
+everyone would be able to use the app to scan or manual search their medicine.
+
+__Keyboard navigation__
+
+For the people who want to navigate our application with their keyboard we made sure to write semantically correct HTML so they can navigate using tabs to get to the content they want.
+
+__Screen reader__
+
+During the development we did our best to write as semantically correct HTML as possible, we did this to enhance the experience of users that use a screen reader.
+We tested this with the apple voice over assistant and were able to use the application without any troubles.
+
+__Colors__
+
+We made sure to use highly contrasting color's so it everyone would be able to read the content, even if a user has a form of color blindness.
+
+We tested on the following types of color blindness:
+* Protanopia
+* Protanomaly
+* Deuteranopia
+* Deuteranomaly
+* Tritanopia
+* Tritanomaly
+* Achromatopsia
+* Achromatomaly
+* Low-Contrast
+
+The only important changes we had to make was changing the styling of our buttons, we used a green color for our text inside our primary button but this was really hard to see for people with the
+protanomaly color blindness. So we changed it to be our primary blue color to have a higher contrast.
+
+------
+
 ## Nice to haves
 * Mobile support for camera stream API
 * Webpack so we can make es6 modules
