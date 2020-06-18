@@ -329,11 +329,17 @@ Used for optical character recognition.
 
 ------
 
-### Entity Relationship Diagram
+### Optical character recognition
+text
+
+### Data
+The API we've got from De Voorhoede was very basic and didn't provide lots of options to search medicines. 
+
+#### MongoDB
 We've set up a relational database using MongoDB and Mongoose that enables us to create a richer data structure than was possible with a simple JSON file stored on the server. We've added 2 extra collections beside medicines to optimize the lookup speed and improve reliability.
 
 <details>
-<summary>See ERD</summary>
+<summary>See Entity relationship diagram</summary>
 
 ![](https://user-images.githubusercontent.com/33430653/84755393-e8f2da00-afc1-11ea-9d3c-8971211958a6.png)
 </details>
@@ -523,7 +529,7 @@ Medicines that the user has searched for are stored in local storage, so the use
 ##
 __Caching__
 
-We are caching html files, css and fonts because these files won't change quickly and improve performance by a lot. We are also caching javascript files to still be able too keep the enhancements when the user is offline.
+We are caching html files, css and fonts because these files won't change quickly and improve performance by a lot. We are also caching javascript files to still be able to keep the enhancements when the user is offline.
 
 ##
 __Offline support__
