@@ -601,6 +601,7 @@ Detecting a name is a lot more difficult because these are not always printed wi
 is a good alternative for when the registration number of a medicine has been scratched and thus is unreadable but name detection shouldn't be advertised as the main way of getting the medicine information.
 
 __OCR conclusion__
+
 In the most optimal scenario we think it should be possible to scan any side of the box and getting the correct information, this includes scanning the box by name, registration number and barcode.
 Scanning the registration number is by far the most reliable because of the standard font it is printed in and therefore should be advertised as the main way of scanning to retrieve information about a medicine.
 
