@@ -317,9 +317,15 @@ __Gulp__
 
 Used as a compiler for SASS, JS and HTML.
 ##
-__Tesseract__
 
-Used as our OCR.
+__Service worker__
+
+Used to cache important files like the homepage, offline page, CSS, fonts and some script files.
+##
+
+__OCR worker__
+
+Used for optical character recognition.
 
 ------
 
