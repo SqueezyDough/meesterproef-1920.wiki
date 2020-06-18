@@ -16,6 +16,7 @@
     - [Data](#Data)
     - [Data Life Cycle](#Data-Life-Cycle)
     - [Flow charts](#Flow-charts)
+    - [Service worker](#Service-worker)
     - [Additional features](#Additional-features)
     - [Privacy](#Privacy)
     - [Accessibility](#Accessibility)
