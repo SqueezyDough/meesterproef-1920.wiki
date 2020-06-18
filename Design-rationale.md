@@ -531,17 +531,25 @@ The round cornered squares in the flow chart are refrences to the flow chart for
 ### Service worker
 This app is perfect to still be able to fetch information about your medicines in environments where you can't rely on (fast) internet. With our service worker users can still view their search history and we've got further ideas to allow for offline searching. Our service worker enables this while also drastically improve the load times of our web app.
 
+##
+
 __Core cache__
 
 We always cache the index page, css file and the offline page. From there we cache every other page the user visits.
+
+##
 
 __Cached file types__
 
 We are caching html files, css and fonts because these files won't change quickly and improve performance by a lot. We are also caching javascript files to still be able to keep the enhancements when the user is offline.
 
-## Caching strategy
+##
+
+__Caching strategy__
 
 We use a cache first strategy. When the page loads, it just shows the camera or a search form. This is static content, which wouldn't need to change that often. When they search/scan a medicine we inject the response we got from the server into the page. Because we don't have to request the page from the server when the page loads, serving it from the cache significantly speeds up load time.
+
+##
 
 __Offline support__
 
