@@ -464,7 +464,8 @@ When we receive the data the medicine will be added to the local storage. We sav
 
 </details>
 
-##### privacy
+__privacy__
+
 This data is only stored on the users local machine. We do not send any of this data to the server.
 
 ------
