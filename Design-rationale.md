@@ -13,7 +13,7 @@
     - [Logo](#Logo)
 - [Application](#Application)
     - [Technologies used](#Technologies-used)
-    - [Entity Relationship Diagram](#Entity-Relationship-Diagram)
+    - [Data](#Data)
     - [Data Life Cycle Diagram](#Data-Life-Cycle-Diagram)
     - [Flow charts](#Flow-charts)
     - [Additional features](#Additional-features)
