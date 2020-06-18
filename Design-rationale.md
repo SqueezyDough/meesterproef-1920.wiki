@@ -333,7 +333,7 @@ Used for optical character recognition.
 text
 
 ### Data
-The API we've got from De Voorhoede was very basic and didn't provide lots of options to search medicines. 
+The API we've got from De Voorhoede was very basic and didn't provide lots of options to search for medicines. We thought if we were to create our own data structure we would be able to add more functionality like searching for medicines that are similar to each other or create a collection where we would have the most popular medicines. 
 
 #### MongoDB
 We've set up a relational database using MongoDB and Mongoose that enables us to create a richer data structure than was possible with a simple JSON file stored on the server. We've added 2 extra collections beside medicines to optimize the lookup speed and improve reliability.
@@ -446,6 +446,25 @@ Clusters are ranked by the total confirmations it has for each medicine it conta
 
 ##### Offline enhancement
 The first bucket tier provides a clear and small data set of most searched items. This is perfect to save on the users device, so it can still search medicines while he/she is offline or improve the lookup speed even more.
+
+#
+
+#### Local storage
+We use local storage to keep track of the users history. 
+
+<details>
+<summary>How it works</summary>
+
+Each medicine card has an attribute `data-id="{{id}}` that stores the id from the medicine when the card is rendered.
+
+When the user views a medicine from either the scanner page or the manual search overview page, we get the id from the rendered card and fetch the medicine data from the API.
+
+When we receive the data the medicine will be added to the local storage. We save the entire object, so all the data from the medicine is present in local storage. This way, we don't have to do another fetch when we show the medicine history which means we can render the cards offline as well.
+
+</details>
+
+##### privacy
+This data is only stored on the users local machine. We do not send any of this data to the server.
 
 ------
 
