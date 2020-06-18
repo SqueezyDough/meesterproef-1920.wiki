@@ -582,6 +582,9 @@ the user’s local storage of their client, this is therefore not readable by an
 
 ## Nice to haves
 * Mobile support for camera stream
+* Webpack so we can make modules
+* Add some extra polishing to the UI
+* Search through most popular medicines when offline
 
 ------
 
