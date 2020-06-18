@@ -564,7 +564,7 @@ If we had more time we could also save the items from the first bucket tier to a
 
 __Installation__
 
-Our __PWA__ can be installed on the users device and is fully functional including the offline features.
+We've included a manifest file to make our __PWA__ installable on the users device and is fully functional including the offline features.
 
 ------
 
