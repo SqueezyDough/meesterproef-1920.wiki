@@ -581,10 +581,11 @@ the user’s local storage of their client, this is therefore not readable by an
 ------
 
 ## Nice to haves
-* Mobile support for camera stream
-* Webpack so we can make modules
+* Mobile support for camera stream API
+* Webpack so we can make es6 modules
 * Add some extra polishing to the UI
-* Search through most popular medicines when offline
+* Search through most popular medicines when offline using the 1st bucket tier
+* Upload image if camera is not available
 
 ------
 
