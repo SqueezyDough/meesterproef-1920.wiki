@@ -388,6 +388,10 @@ __Validation__
 
 The OCR output is simply not always accurate. We've added some thresholds to filter out strings that surely are gibberish. Names and numbers need to be at a certain length before it passes through to the next step. The OCR certainty also needs to be high, so we don't send data to the server that has zero chance to get a match. 
 
+__Testing__
+
+From our testing the scanner is pretty reliable. It still can give false positives, but from our testing we've seen it once and after some extra fine-tuning it didn't happen ever since. It does have some troubles when scanning fonts that are harder to recognize. It can either not find anything at all or finds medicines from the right cluster, but the top result is not the right one immediately. We think some proper training can improve the results even more.
+
 ------
 
 ### Data
