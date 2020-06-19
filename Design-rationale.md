@@ -711,6 +711,7 @@ Our client said our web app could stay conceptual and it was just a resource for
 * Mobile support for camera stream API
 * Improve user feedback
 * Webpack so we can make es6 modules
+* MCI PDF scaper
 * Add some extra polishing to the UI
 * Search through most popular medicines when offline using the 1st bucket tier
 * Upload image if camera is not available
