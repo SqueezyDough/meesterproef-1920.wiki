@@ -392,7 +392,7 @@ __Testing__
 
 From our testing the scanner is pretty reliable, especially scanning by registration number is very reliable. The problem with the registration number is that it might take longer to scan. Scanning the name still can give false positives, but from our testing we've seen it once or twice and after some extra fine-tuning it didn't happen ever since. 
 
-It does have some troubles when scanning fonts that are harder to recognize. It can either not find anything at all or finds medicines from the right cluster, but the top result is not the right one immediately. We think some proper training can improve the results even more.
+It does have some troubles when scanning fonts that are harder to recognize. It can either not find anything at all or finds medicines from the right cluster, but the top result is not the right one immediately. We think some proper training can ultimately fix this issue completely.
 
 ------
 
