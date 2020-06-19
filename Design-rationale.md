@@ -13,7 +13,7 @@
     - [Logo](#Logo)
 - [Application](#Application)
     - [Technologies used](#Technologies-used)
-    - [Optical character recognition](Optical-character-recognition)
+    - [Optical character recognition](#Optical-character-recognition)
     - [Data](#Data)
     - [Data Life Cycle](#Data-Life-Cycle)
     - [Flow charts](#Flow-charts)
