@@ -706,6 +706,8 @@ protanomaly color blindness. So we changed it to be our primary blue color to ha
 ------
 
 ## Nice to haves
+Our client said our web app could stay conceptual and it was just a resource for them to compare both solutions. That said there still were a couple of ideas we wanted to add if we had more than just 5 weeks.
+
 * Mobile support for camera stream API
 * Webpack so we can make es6 modules
 * Add some extra polishing to the UI
