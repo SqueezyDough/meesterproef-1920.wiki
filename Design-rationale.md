@@ -13,6 +13,7 @@
     - [Logo](#Logo)
 - [Application](#Application)
     - [Technologies used](#Technologies-used)
+    - [Optical character recognition](Optical-character-recognition)
     - [Data](#Data)
     - [Data Life Cycle](#Data-Life-Cycle)
     - [Flow charts](#Flow-charts)
@@ -332,7 +333,62 @@ Used for optical character recognition.
 ------
 
 ### Optical character recognition
-text
+De Voorhoede wanted to see if Optical Character recognition is a better alternative than their bar code scanner. Their bar code scanner can give false positives when you scan a medicine. 
+
+#
+
+__Recursion__
+
+Our OCR scanner keeps reading the image it got from the camera. We use `userMedia` API to read data from the video. We do this recursively. It keeps scanning until it receives results from the server.
+
+<details>
+<summary>See scanner</summary>
+
+```
+if (navigator.mediaDevices.getUserMedia) {
+  const window_path_split = window_path.split('/')
+
+  switch(window_path_split[1]) {
+    case 'scan-medicine':
+      const tesseract_worker = Tesseract.createWorker({
+      })
+
+      navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: {
+          width: { ideal: 480},
+          height: { ideal: 175},
+          facingMode: 'environment'
+        }
+      })
+        .then((stream) => {
+          video.srcObject = stream
+          recognizeRVG(tesseract_worker)
+        })
+        .catch((err) => {
+          console.log('Error: ', err)
+        })
+      break;
+  }
+}
+```
+</details>
+
+#
+
+__Client-side vs server-side__
+
+We first had OCR working on the server but this led to several problems. The images the camera captured had to be sent as a base64 string to the server. This is already a lot of data to send over the connection. It then had to temporarily store the base64 string as an image on the server, so OCR could read it. This could lead to privacy concerns and affected performance. Again our scanner uses recursion so it keeps doing this until it has found a result. This would take a heavy load on the server when more users are doing this, which could ultimately crash the server.
+
+We decided to do the most heavy work on the client. Scanning the image, validating the OCR output and sending it to the server all happens on the client. This could slow down the scanning process when the users uses a device with weak hardware, but it would still work.
+
+#
+
+__Validation__
+
+The OCR output is simply not always accurate. We've added some thresholds to filter out strings that surely are gibberish. Names and numbers need to be at a certain length before it passes through to the next step. The OCR certainty also needs to be high, so we don't send data to the server that has zero chance to get a match. 
+
+------
 
 ### Data
 The API we've got from De Voorhoede was very basic and didn't provide lots of options to search for medicines. We thought if we were to create our own data structure we would be able to add more functionality like searching for medicines that are similar to each other or create a collection where we would have the most popular medicines. 
