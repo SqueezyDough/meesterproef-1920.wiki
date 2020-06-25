@@ -82,10 +82,81 @@ function limitResults(data, range) {
 ### Overview page
 With the API controller I could now render the medicines on the overview page. The overview page only shows the medicines right now, but we want to make it so you can search medicines and perhaps add filter options.
 
+![](https://user-images.githubusercontent.com/33430653/85792395-b5d3e780-b733-11ea-836c-1bb75e497a08.png)
 
-Dinsdag
-- Clean up code
-- Add database with mongodb and mongoose
+---
+
+## Tuesday
+### Refactor code
+I've spent the first part of this day to refactor some of the code I've made.
+
+#
+
+### Doing research
+Our client wanted to see if the accuracy from the OCR output could be improved with machine learning. I knew that this was probably the biggest challenge. It was important to first look what other solution were out there before we could make a decision about our own solution.
+
+#
+
+#### OCR training
+OCR allows to train your own model. This seemed like the most probable solution because we could train Tesseract to learn different fonts and medicine names from the medicine packaging. And that\s where our dreams ended, because after reading the Tesseract documentation closely, we found out that you can only train Tesseract models to learn it a new language. Something that had no meaning to us whatsoever. This meant that we needed to come up with our own algorithm to make the OCR output more reliable.
+
+#
+
+### Meetup with our coach
+We've had a meeting with our coach Laurens about our findings. We've discussed a few ideas that could help the OCR reliability.
+
+- Add a certainty number to the medicines. If you know the medicines is guessed right almost every time you don't have to look for similar medicines.
+- Put the medicines in buckets. The most popular medicines are in a smaller bucket and will be searched through first. If you see a medicine that seems to match the OCR output you can first check the certainty number. If it is high enough, return the medicine. If it is too low, look for other medicines, perhaps in another bucket.
+
+#
+
+### New insights
+This conversation gave me a lot of new insights. I've discussed this with Damian and we came up with another improvement, the addition of so-called __clusters__. Clusters would group medicines that are practically the same, but only differ in milligrams or amount of tablets. We've deicides to create a new database to add all of this new data
+
+### Creating a database
+#### Models and relations
+After my conversation I've started to write models for our database. The first model was just a simple medicines model. I wanted to do something that I've done in SQL but never with MongoDB, that's making a relational database. I needed to read some documentation and view some tutorials to understand how this works. What was tricky is that a lot of this works with the Mongoose library and lots of things happen under water.
+
+<details>
+<summary>See medicine model</summary>
+
+```
+import mongoose from 'mongoose'
+
+const Schema = mongoose.Schema
+mongoose.set("useCreateIndex", true)
+
+const med_schema = new Schema({
+  registrationNumber: {
+    type: String,
+    index: true,
+    unique: [true, "This registration number already exists"],
+    required: [true, "Field is required"]
+  },
+  title: {
+    type: String,
+    required: [true, "Field is required"]
+  },
+  info: {
+    type: String,
+  },
+  activeIngredient: {
+    type: String
+  },
+  confirmations: {
+    type: Number
+  },
+  cluster: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref:'Cluster'
+  }
+})
+
+module.exports = mongoose.model('Medicine', med_schema)
+```
+</details>
+
+Something I noticed when looking at the data from the API is that not every registration number is unique. Because we search with registration number directly it was important that is was unique however. This is why I added a constraint that made the registration number unique in the database when defining my model, so that the database couldn't save duplicate registration numbers. I think this is a nice solution because I didn't need to write any code for this.
 
 Wednesday
 - Code review
