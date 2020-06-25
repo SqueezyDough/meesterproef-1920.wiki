@@ -10,7 +10,7 @@
 - [Sprint 1]()
 - [Sprint 2]()
 
-[Damians ](https://github.com/damian1997/meesterproef-1920/wiki/Progression-Damian) product bio
+[Damians](https://github.com/damian1997/meesterproef-1920/wiki/Progression-Damian) product bio
 - [Leroy](https://github.com/SqueezyDough/meesterproef-1920/wiki/Progressie-Leroy)
 
 # Rubrics
