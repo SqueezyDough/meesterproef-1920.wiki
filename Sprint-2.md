@@ -102,16 +102,17 @@ OCR allows to train your own model. This seemed like the most probable solution 
 
 #
 
-### Meetup with our coach
-We've had a meeting with our coach Laurens about our findings. We've discussed a few ideas that could help the OCR reliability.
+### Standup
+We've had a meeting with our coach Laurens about our findings. We've discussed a few ideas that could help the OCR reliability. We said that we wanted to focus on the technical part (OCR % ML) of the assignment and that we already had a prototype that could read images with OCR. We were struggling with the ML part however, and he gave us a nice suggestion:
 
-- Add a certainty number to the medicines. If you know the medicines is guessed right almost every time you don't have to look for similar medicines.
-- Put the medicines in buckets. The most popular medicines are in a smaller bucket and will be searched through first. If you see a medicine that seems to match the OCR output you can first check the certainty number. If it is high enough, return the medicine. If it is too low, look for other medicines, perhaps in another bucket.
+> Add a certainty number to the medicines. If you know the medicines is guessed right almost every time you don't have to look for similar medicines.
+
+Laurens also said that OCR on the server would probably be a bad idea because the server won't be abler to handle it when the web app is used by multiple users. It would be better to handle the heavy tasks on the client, although that has some downsides as well. Users with weak hardware would get a slow scanner. But this is still better than having your server crash.
 
 #
 
-### New insights
-This conversation gave me a lot of new insights. I've discussed this with Damian and we came up with another improvement, the addition of so-called __clusters__. Clusters would group medicines that are practically the same, but only differ in milligrams or amount of tablets. We've deicides to create a new database to add all of this new data
+#### New insights
+This conversation gave me a lot of new insights. I've discussed this with Damian and we came up with another improvement, the addition of so-called __clusters__. Clusters would group medicines that are practically the same, but only differ in milligrams or amount of tablets. We've decided to create a new database to add all of this new data.
 
 ### Creating a database
 #### Models and relations
@@ -158,10 +159,26 @@ module.exports = mongoose.model('Medicine', med_schema)
 
 Something I noticed when looking at the data from the API is that not every registration number is unique. Because we search with registration number directly it was important that is was unique however. This is why I added a constraint that made the registration number unique in the database when defining my model, so that the database couldn't save duplicate registration numbers. I think this is a nice solution because I didn't need to write any code for this.
 
-Wednesday
-- Code review
-- Discuss new data model with buckets and clusters
-- Create ERD
+---
+
+## Wednesday
+### Code review
+__My question:__ How to you deal with almost 20.000 medicines?
+
+The problem with our data and OCR is that the load on the server can be easily reached its maximum capacity, so I wanted to find out how we could do this in a efficient manner. Laurens and I discussed the following idea:
+
+> Put the medicines in buckets. The most popular medicines are in a smaller bucket and will be searched through first. If you see a medicine that seems to match the OCR output you can first check the certainty number. If it is high enough, return the medicine. If it is too low, look for other medicines, perhaps in another bucket.
+
+#### Discussion with Damian
+After the code review I was hyped to build all of this and I discussed it with Damian. He wasn't very excited however. On his end he already had the searching part working with Algolia. Algolia is very well optimized, as the client said. Because of this searching by registration number was really fast. There was very little to gain using the bucket model. I've agreed with him on this point, but I saw a few problems that would occur if we would stick to Algolia:
+- Its only week 2 and we've finished our main functionality of our app already. Right now it lacks code complexity that the bucket system would definitely accomplish.
+- We can't add our own logic like ML to Algolia. If we wanted to improve the reliability we need to know what happens while it is searching, so we can improve the output. All of that is in the hands of Algolia right now.
+- It's also really cool if we could make this work!
+
+After that we've come to an agreement. Although Damian is still skeptical, mainly about the certainty part and if that would actually improve reliability, we agreed to stick with Algolia for the registration number part and create the bucket/cluster model for recognizing names. Recognizing names would be far more complex so it would make sense to add our won logic here.
+
+### Entity relationship diagram (ERD)
+After my discussion with Damian we knew that we wanted our bucket/cluster model checked by Laurens before we would fully commit on it, so I made an ERD to better explain our new data structure.
 
 Thursday
 - design review
