@@ -169,6 +169,8 @@ The problem with our data and OCR is that the load on the server can be easily r
 
 > Put the medicines in buckets. The most popular medicines are in a smaller bucket and will be searched through first. If you see a medicine that seems to match the OCR output you can first check the certainty number. If it is high enough, return the medicine. If it is too low, look for other medicines, perhaps in another bucket.
 
+he also said its good to keep track of the medicines that do not scan well, so you can later improve on that.
+
 #### Discussion with Damian
 After the code review I was hyped to build all of this and I discussed it with Damian. He wasn't very excited however. On his end he already had the searching part working with Algolia. Algolia is very well optimized, as the client said. Because of this searching by registration number was really fast. There was very little to gain using the bucket model. I've agreed with him on this point, but I saw a few problems that would occur if we would stick to Algolia:
 - Its only week 2 and we've finished our main functionality of our app already. Right now it lacks code complexity that the bucket system would definitely accomplish.
@@ -177,17 +179,166 @@ After the code review I was hyped to build all of this and I discussed it with D
 
 After that we've come to an agreement. Although Damian is still skeptical, mainly about the certainty part and if that would actually improve reliability, we agreed to stick with Algolia for the registration number part and create the bucket/cluster model for recognizing names. Recognizing names would be far more complex so it would make sense to add our won logic here.
 
+#
+
 ### Entity relationship diagram (ERD)
 After my discussion with Damian we knew that we wanted our bucket/cluster model checked by Laurens before we would fully commit on it, so I made an ERD to better explain our new data structure.
 
-Thursday
-- design review
-- Refactor db code to new bucket system
-- Update ERD
-- Create cluster model
-- Addcluster logic
+---
 
-Friday
+## Thursday
+### Finish ERD
+![](https://user-images.githubusercontent.com/33430653/83125649-1beb3180-a0d8-11ea-9709-19201a9f9137.png)
+
+### Design review
+Today I had my fisrt Design review with Koop. I had the same question I had from the Code review, because this was also relevant to how the UI would look. Having 20.000 medicines on a page is simply not a good idea so Koop gave me some suggestions:
+
+- __Casual browsing__: Add casual browing so the user can easily filter items, for example by symtoms.
+- _External API__: Look for an API that has more data so you could categorise the mdeicines.
+
+#
+
+## Refactor medicine controller
+I've refactored the medicine controller to make it suitable for our clusters solution.
+
+<details>
+<summary>Medicine controller - snippet</summary>
+
+```
+import * as mongoose from 'mongoose'
+import * as medsModel from '../../models/medicine.model'
+
+const SCHEMA = mongoose.model('medicine', medsModel.meds_schema)
+
+exports.getAllMedicines = () => {
+  return SCHEMA.find({}).lean()
+    .then(medicines => medicines)
+}
+
+exports.findById = id => {
+	return SCHEMA.findOne({ _id: id }).lean()
+		.then(medicine => medicine) 
+}
+
+exports.findByRegistrationNumber = regis_number => {
+	return SCHEMA.findOne({ registrationNumber: regis_number }).lean()
+		.then(medicine => medicine) 
+}
+
+exports.updateMatchCount = regis_number => {
+  return SCHEMA.findOneAndUpdate({
+    registrationNumber: regis_number
+  }, {
+    confirmations: this.confirmations += 1
+  }).lean()
+}
+
+exports.createMedicine = data => {
+  return new SCHEMA({
+    _id: data.id,
+    // clusterId: findCluster()
+    registrationNumber: data.registrationNumber,
+    name: data.name,
+    activeIngredient: data.activeIngredient,
+    confirmations: 0
+  })
+}
+
+exports.saveMedicine = medicine => {
+	medicine.save(err => {
+    err ? console.log(err) : console.log(`saved: ${medicine}`)
+	})
+}
+```
+</details>
+
+#
+
+### Cluster model
+I've created a model for our cluster solution.
+
+<details>
+<summary>Cluster model snippet</summary>
+
+```
+import mongoose from 'mongoose'
+
+const Schema = mongoose.Schema
+mongoose.set("useCreateIndex", true)
+
+const cluster_schema = new Schema({
+  clusterId: {
+    type: Number,
+  },
+  // bucketId: {
+  //  type: Number
+  //},
+  identifier: {
+    type: String,
+    required: [true, "Field is required"],
+    unique: [true, "This cluster already exists"],
+  },
+  certaintyIndex: {
+    type: Number
+  },
+  medicines: [
+    { type: mongoose.Schema.Types.ObjectId, 
+      ref: 'Medicine' 
+    }
+  ],
+})
+
+AiSchema.virtual("totalConfirmations")
+  .get(function (brandModel) {
+    return this.medicines.confirmations.reduce(function(acc, currValue) {
+      return acc + currValue
+    })
+})
+
+module.exports = mongoose.model('Cluster', cluster_schema) 
+```
+</details>
+
+# Cluster controller
+And of course a controller to handle the cluster logic.
+
+<details>
+<summary>Cluster controller - snippet</summary>
+
+```
+import * as mongoose from 'mongoose'
+import * as model from '../../models/cluster.model'
+
+const SCHEMA = mongoose.model('Cluster', model.cluster_schema)
+
+export const clusters_controller = {
+  create: identifier => {
+    return new SCHEMA({
+      identifier: identifier,
+      certaintyIndex: 0,
+    })
+  },
+
+  save: cluster => {
+    cluster.save(err => {
+      err ? console.log(err) : console.log(`saved: ${cluster}`)
+    })
+  }
+}
+```
+</details>
+
+---
+
+## Friday
+### Second opinion Laurens
+Early in the morning we finally had the chance to get a second opinion from Laurens about our cluster/bucket model. It was important for us to have this solution checked, because we knew we needed lots of time to build it. We showed him the ERD and Damian made a flowchart to explain how it all would work together and thankfully Laurens approved of this idea. He thought it was a very well thought out solution, but warned us to make it check the boxes from the rubric and keep things CMD. I said we could defend this solution using the rubrics from the minor, although it looks like a solution from IT. 
+
+I've also asked him about our API, because it lacks pagination. Laurens said that this would most likely be possible, but we had to ask our client.
+
+### Sprint review
+Today we also had a meeting with our client again. Last week Frank was impressed with our progression. This week we had something different to tell. A rather complex solution with how we wanted to handle the Machine learning part of the scanner, using the bucket/cluster model. Although it was a very technical story the visuals really did their work. Frank definitely expect all of this, in a positive way. He keeps saying he thought it would be very difficult for us to even implement the basics of OCR, but this was from another level. He liked how the cluster system worked and that we save the most popular medicines in buckets and use that to search more efficiently.
+
 - Meetup with client
 - Finish cluster logic
 - Write docs
