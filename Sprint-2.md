@@ -343,7 +343,12 @@ Today we also had a meeting with our client again. Last week Frank was impressed
 - Finish cluster logic
 - Write docs
 
+---
+
 ### Friday night (22:30 PM) - Call Damian to pitch and review my new certainty algorithm
+We've had very positive review from Laurens and the client about our bucket/cluster model, but something haunted me this whole day. I knew I wanted to look at a certainty number when searching for a medicine to know if it would just return this medicine (if it is high enough) or look for other medicine when the certainty index is too low. However, where is this number based on? a percentage, a score? and when should that number be updated? What should it do when it guesses wrong? Should it lower the score of the top result? What if the scanned medicine has a hard to scan font type, would it make sense to lower another's medicine score based on that? In other words lots of questions that needed to be answered. 
+
+I figured it was better to write it all down and see what the options were. Ultimately I thought there were two solutions, and yes, I called Damian later that night to share him my thoughts.
 
 ## Dealing with certainty
 A known issue is that the OCR output isn't 100% reliable. This means we can never give assurances that the matched medicine(s) are also the correct ones. To tackle this problem as much as possible we want to add a degree of certainty to the entire cluster. When this number is too low, it will also look for other results in the same bucket or other buckets that also match with the input. When this number is high enough, we can be decently certain so that we don't have to look for other results and therefore save a bit of performance. The big issue is however how will we calculate this certainty number. I've thought of several solutions
