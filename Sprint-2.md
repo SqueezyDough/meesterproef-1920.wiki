@@ -1,12 +1,9 @@
-> ### For this sprint I want to express some BIG THANKS to my rubber duck @Damian for listening and sometimes squeak some criticism while I unleashed my terrible machine learning algorithms on him.
+## Sprint goal
+> This sprints main goals was to explore what I could do to improve the current data structure and make the scanner both more performant and more reliable.
 
-------
-
-Maandag
-- Client demo
-- Fix service worker. html cache sloeg geen pagina's op.
-- API controller
-- Overview page
+## Monday
+### Client demo
+We started the day with the first client demo. The client couldn't believe how much we have progressed in just a week. Of course I also worked during our days off last week, so I thought it was just normal. As you can see from the image below, we could already read text from our scanner using Optical Character Recognition (OCR), but the app didn't show much information about the usage of the scanner. The client mentioned this in his review. He's a short summary:
 
 #### What was good
 The client was very surprised with how much we had done in just one week. He liked that the scanner scans an image real-time (every 2 seconds).
@@ -15,6 +12,76 @@ The client was very surprised with how much we had done in just one week. He lik
 He said the feedback could be better. There currently is no loading state and you just see what the scanner has scanned. Nothing is matched with the API yet, so it doesn't give any real results. He also added it would be nice if you could actually see what text is being recognized real-time, like showing a border around the text.
 
 He also said it isn't clear what the user should do here. There are no instructions or intro on the homepage. Both fair points. We explained that's definitely something we will be adding. For the first week we focused on getting the OCR to work.
+
+#### Our prototype from that day
+![Demo](https://user-images.githubusercontent.com/33430653/83313144-3676f500-a215-11ea-8206-38128c198d96.png)
+
+#
+
+### Service worker
+I first fixed a bug that was caused by the service worker. I've quickly added the service worker to the project last week and I didn't test it very well. I turned out that the HTML cache didn't cache anything.
+
+#
+
+### API controller
+I've added an API controller that could fetch data from the API server side in a simple manner.
+
+<details>
+<summary>See API controller</summary>
+
+```
+const fetch = require('node-fetch')
+
+const checkStatus = response => {
+    if (response.ok) {
+        return response;
+    } else {
+        const error = new Error(response.statusText);
+        error.response = response;
+        throw error;
+    }
+}
+
+exports.FetchData = function(url, range,...params) {
+  console.log('Fetching data...')
+
+  if (params) {
+    params.forEach(param => {
+      url = url += param
+    })
+  }
+
+  return fetch(url)
+      .then(checkStatus)
+      .then(data => data.text())
+      .then(data => range ? limitResults(JSON.parse(data), range) : JSON.parse(data))
+      .catch(err => console.log(err));
+}
+```
+I've added an option so it can add different parameters to the url, like requesting a registration number or ID. 
+
+</details>
+
+
+
+The API from the Voorhoede was also really basic and there was no documentation available. When rendering the items on the overview page I noticed that this was reaally slow because it tried to render almost 20.000 medicines on one page. This is why I've added a limiter myself that would only return x amount of items it gets from the API.
+
+```
+function limitResults(data, range) {
+  return data.reduce(function(accumulator, currentValue, currentIndex) {
+    if (currentIndex >= range[0] && currentIndex <= range[1]) {
+      accumulator.push(currentValue)
+    }
+    return accumulator
+  }, [])
+}
+```
+
+#
+
+### Overview page
+With the API controller I could now render the medicines on the overview page. The overview page only shows the medicines right now, but we want to make it so you can search medicines and perhaps add filter options.
+
 
 Dinsdag
 - Clean up code
