@@ -379,4 +379,5 @@ Once the clusters are binded, no other operations will have to be run, increasin
 
 Because the clusters are all binded, the other clusters that have a similar name also save the ID's from the searched cluster. This will create a network of similar clusters, which ultimately means the operation will also improve performance when the other clusters are looked for.
 
-
+## Conclusion
+This weeks focus was to design how our scanner would work practically. It was crucial we did this right, and after all the feedback we've got I think this is the path forwards. It took a lot of work to create my own algorithm and rubber ducks were harmed during this exercise, but I am still very exited to build all of this.
