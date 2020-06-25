@@ -6,8 +6,11 @@
 ##### External documentation
 - [Plan of requirements](https://github.com/damian1997/meesterproef-1920/wiki/Plan-of-requirements)
 
-# Product Bios
-- [Damian](https://github.com/damian1997/meesterproef-1920/wiki/Progression-Damian)
+# Product Bio (Leroy)
+- [Sprint 1]()
+- [Sprint 2]()
+
+Visit Damians product bio [here](https://github.com/damian1997/meesterproef-1920/wiki/Progression-Damian)
 - [Leroy](https://github.com/SqueezyDough/meesterproef-1920/wiki/Progressie-Leroy)
 
 # Rubrics
