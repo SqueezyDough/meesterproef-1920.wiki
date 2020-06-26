@@ -1,12 +1,21 @@
 ## Sprint goal
 > This sprint was all about implementing the cluster/bucket model from last week.
 
+## Monday
+I had my first day off.
+
+---
+
 ## Tuesday
 ### Creating unique clusters
 Lots off medicines only differ in milligrams or amount of tablets. there is little difference in Paracetamol 20 tablets and Paracetamol 40 tablets. That's why I group them together into clusters. When searching for Paracetamol, other Paracetamol can be quickly compared when they are grouped together to try to find the right one.
 
+#
+
 #### Looking at the first word
 When looking at the data I saw that lots of medicines can be grouped together by only looking at the first word in the name. I decides that this was the primary way to group medicines together and look for edge-cases later.
+
+#
 
 #### Writing cluster rules
 Sometimes a medicine also has a brand name, but is also practically the same if compared with the same medicine from other brands, like C1000 Paracetamol or Albert Heijn Paracetamol. Looking at the first word would get us very weird cluster names. Albert Heijn Paracetamol became Albert for example. I've come up with the idea to add different rules a cluster should follow when it is created.
@@ -57,24 +66,217 @@ rule.subscriptions.forEach(subscription => {
 ```
 </details>
 
+#
+
 ### Cluster optimization results
 When adding clusters and applying cluster rules I went from __18.000+__ unique medicines to __4.200__ clusters. This makes it much easier to search through.
 
-```
+---
 
 ## Wednesday
-- Match similar clusters
-- Add reset to cluster functions
+### Bind similar clusters
+Last week I had the idea to create relations to clusters that have similar names. This added feature basically adds __a network of clusters that have name similarities__. This is important, because many medicine names are very similar and can easily be mistaken by just looking at the OCR output. When we match with a cluster that has relations to other clusters we know that these medicines names are looking very similar and we can show the user that there are multiple options that could match with the scanned medicine.
 
-Second optimization
-- Read subscription and check in full name
+### String simularity
+I've used the NPM package [String simularity](https://www.npmjs.com/package/string-similarity) to compare cluster names. The function takes a name and an array as its arguments. It will try to look for similarities in the array using the provided string and returns it as a percentage.
 
+<details>
+<summary>Binding clusters - snippet</summary>
 
-# Thursday
+This function looks at a cluster name. Every other cluster that matches above 59% will be added to the similarClusters property of that clutser and then the cluster will be updated in the database.
+
+```
+async function bindSimilarClusters(names) {
+  const clusters = await clusters_controller.all()
+  const cluster_names = [...names]
+
+  clusters.forEach(cluster => {
+    const clusters_exclude_self = cluster_names.filter(name => name !== cluster.identifier)
+    const matches = string_similarity.findBestMatch(cluster.identifier, clusters_exclude_self)
+
+    matches.ratings.forEach(async rating => {
+      if(rating.rating >= .60) {      
+        const matched_cluster = await clusters_controller.findByIdentifier(rating.target)
+
+        clusters_controller.bind(cluster._id, matched_cluster._id)
+        clusters_controller.populate(cluster._id)
+      
+        return rating
+      }
+    })
+  }) 
+}
+```
+
+#
+
+__Updating the cluster__
+
+```
+bind: (source_id, target_id) => {
+    try {
+      console.log(`binding ${source_id} => ${target_id}`)
+      
+      SCHEMA.findOne({ _id: source_id }, (err, cluster) => {
+        cluster.similarClusters.push(target_id);
+        cluster.save();
+      })
+    } catch(err) {
+      console.log(err)
+    }   
+  },
+```
+
+#
+
+__Populating the cluster__
+
+```
+ populate: id => {
+      SCHEMA.findOne({ _id: id })
+      .populate('Cluster')
+      .then((result) => {
+        console.log(result)
+      })
+      .catch((error) => {
+        console.log(error)
+    })
+  },
+
+```
+</details>
+
+#
+
+<details>
+<summary>Entire clusters controller - snippet</summary>
+
+```
+import fs from 'fs'
+import string_similarity from 'string-similarity'
+import * as mongoose from 'mongoose'
+import * as model from '../../models/cluster.model'
+import * as data from '../data.controller'
+
+const SCHEMA = mongoose.model('Cluster', model.cluster_schema)
+
+export const clusters_controller = {
+  all: () => {
+    return SCHEMA.find({}).lean()
+      .then(clusters => clusters)
+  },
+
+  create: identifier => {
+    return new SCHEMA({
+      identifier: identifier,
+      certaintyIndex: 0,
+    })
+  },
+
+  save: cluster => {
+    cluster.save(err => {
+      err ? console.log(err) : console.log(`saved: ${cluster.identifier}`)
+    })
+  },
+
+  findByIdentifier: name => {
+    return SCHEMA.findOne({ identifier: name }).lean()
+      .then(cluster => cluster)  
+  },
+
+  bind: (source_id, target_id) => {
+    try {
+      console.log(`binding ${source_id} => ${target_id}`)
+      
+      SCHEMA.findOne({ _id: source_id }, (err, cluster) => {
+        cluster.similarClusters.push(target_id);
+        cluster.save();
+      })
+    } catch(err) {
+      console.log(err)
+    }   
+  },
+
+  populate: id => {
+      SCHEMA.findOne({ _id: id })
+      .populate('Cluster')
+      .then((result) => {
+        console.log(result)
+      })
+      .catch((error) => {
+        console.log(error)
+    })
+  },
+
+  rules: async fullname => {
+    const CLUSTER_RULES = JSON.parse(fs.readFileSync('./cluster-rules.json'))
+
+    // take first word
+    let identifier = fullname.split(' ')[0]
+
+    CLUSTER_RULES.forEach(rule => {
+      rule.subscriptions.forEach(subscription => {
+        // look if fullname includes the subscription and overwrite identifier
+        if (fullname.includes(subscription)) {
+          console.log(`Found rule: ${fullname} -> ${rule.preferredIdentifier} from subscription ${subscription}`)
+          identifier = rule.preferredIdentifier  
+        }
+      })
+    })
+
+    return identifier
+  },
+
+  reset: async medicines => {
+    await data.dropCollection('clusters')
+  
+    let unique_medicine_names = new Set()
+  
+    await medicines.forEach(async medicine => {
+      const preferredIdentifier = await clusters_controller.rules(medicine.title)
+  
+      unique_medicine_names.add(preferredIdentifier)   
+    })
+  
+    unique_medicine_names.forEach(uniqueName => {
+      const cluster = clusters_controller.create(uniqueName)
+      clusters_controller.save(cluster)
+    })
+
+    bindSimilarClusters(unique_medicine_names)
+  }
+}
+
+async function bindSimilarClusters(names) {
+  const clusters = await clusters_controller.all()
+  const cluster_names = [...names]
+
+  clusters.forEach(cluster => {
+    const clusters_exclude_self = cluster_names.filter(name => name !== cluster.identifier)
+    const matches = string_similarity.findBestMatch(cluster.identifier, clusters_exclude_self)
+
+    matches.ratings.forEach(async rating => {
+      if(rating.rating >= .60) {      
+        const matched_cluster = await clusters_controller.findByIdentifier(rating.target)
+
+        clusters_controller.bind(cluster._id, matched_cluster._id)
+        clusters_controller.populate(cluster._id)
+      
+        return rating
+      }
+    })
+  }) 
+}
+```
+</details>
+
+#
+
+## Thursday
 - Populate clusters with medicines
 - Create DLC
 
-- Friday
+##Friday
 - create wireframew
 - Change homepage UI
 
