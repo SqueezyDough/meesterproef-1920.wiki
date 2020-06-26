@@ -7,6 +7,11 @@ I had my first day off.
 ---
 
 ## Tuesday
+### Code review
+> Question: How can you add certainty when showing results to the user?
+Laurens said it was good to have a list of clusters that do not scan very well, so you can improve on it later.
+
+
 ### Creating unique clusters
 Lots off medicines only differ in milligrams or amount of tablets. there is little difference in Paracetamol 20 tablets and Paracetamol 40 tablets. That's why I group them together into clusters. When searching for Paracetamol, other Paracetamol can be quickly compared when they are grouped together to try to find the right one.
 
