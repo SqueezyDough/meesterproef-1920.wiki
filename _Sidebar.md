@@ -13,7 +13,7 @@
 - [Sprint 4](https://github.com/SqueezyDough/meesterproef-1920/wiki/Sprint-4)
 - [Sprint 5](https://github.com/SqueezyDough/meesterproef-1920/wiki/Sprint-5)
 
-[Damians](https://github.com/damian1997/meesterproef-1920/wiki/Progression-Damian) product bio
+Damians [Product bio](https://github.com/damian1997/meesterproef-1920/wiki/Progression-Damian) 
 
 # Rubrics
 - [Rubric Leroy](https://github.com/SqueezyDough/meesterproef-1920/wiki/Rubric)
