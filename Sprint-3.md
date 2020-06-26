@@ -7,11 +7,6 @@ I had my first day off.
 ---
 
 ## Tuesday
-### Code review
-> Question: How can you add certainty when showing results to the user?
-Laurens said it was good to have a list of clusters that do not scan very well, so you can improve on it later.
-
-
 ### Creating unique clusters
 Lots off medicines only differ in milligrams or amount of tablets. there is little difference in Paracetamol 20 tablets and Paracetamol 40 tablets. That's why I group them together into clusters. When searching for Paracetamol, other Paracetamol can be quickly compared when they are grouped together to try to find the right one.
 
@@ -79,16 +74,30 @@ When adding clusters and applying cluster rules I went from __18.000+__ unique m
 ---
 
 ## Wednesday
-### Bind similar clusters
-Last week I had the idea to create relations to clusters that have similar names. This added feature basically adds __a network of clusters that have name similarities__. This is important, because many medicine names are very similar and can easily be mistaken by just looking at the OCR output. When we match with a cluster that has relations to other clusters we know that these medicines names are looking very similar and we can show the user that there are multiple options that could match with the scanned medicine.
+### Code review
+> Question: How can you add certainty when showing results to the user?
 
-### String simularity
-I've used the NPM package [String simularity](https://www.npmjs.com/package/string-similarity) to compare cluster names. The function takes a name and an array as its arguments. It will try to look for similarities in the array using the provided string and returns it as a percentage.
+Last week I had the idea to create relations to clusters that have similar names. This added feature basically adds __a network of clusters that have name similarities__. This is important, because many medicine names are very similar and can easily be mistaken by just looking at the OCR output.
+
+I've discussed how I can add certainty to a cluster when searching for it. We've talked about this idea from last Friday. Originally I wanted to do this for all clusters, but Laurens said it would be enough to do it for only the ones that look similar.
+
+I asked if it was better to bind the clusters when the first user searches fot the cluster or do all of it before the app goes live. Laurens said it would make sense to do this before the app goes life so the user doesn't have to wait on that. Binding clusters is a really intensive task for the server so I think that is a good idea.
+
+Laurens also said it was good to have a list of clusters that do not scan very well, so you can improve on it later.
+
+##
+
+### Bind similar clusters
+After talking to Laurens I tried to bind the clusters that were similar.
+When we match with a cluster that has relations to other clusters we know that these medicines names are looking very similar and we can show the user that there are multiple options that could match with the scanned medicine.
+
+### String similarity
+I've used the NPM package [String similarity](https://www.npmjs.com/package/string-similarity) to compare cluster names. The function takes a name and an array as its arguments. It will try to look for similarities in the array using the provided string and returns it as a percentage.
 
 <details>
 <summary>Binding clusters - snippet</summary>
 
-This function looks at a cluster name. Every other cluster that matches above 59% will be added to the similarClusters property of that clutser and then the cluster will be updated in the database.
+This function looks at a cluster name. Every other cluster that matches above 59% will be added to the similarClusters property of that cluster and then the cluster will be updated in the database.
 
 ```
 async function bindSimilarClusters(names) {
