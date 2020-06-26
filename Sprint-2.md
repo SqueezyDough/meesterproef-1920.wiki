@@ -103,7 +103,7 @@ OCR allows to train your own model. This seemed like the most probable solution 
 #
 
 ### Standup
-We've had a meeting with our coach Laurens about our findings. We've discussed a few ideas that could help the OCR reliability. We said that we wanted to focus on the technical part (OCR % ML) of the assignment and that we already had a prototype that could read images with OCR. We were struggling with the ML part however, and he gave us a nice suggestion:
+We've had a meeting with our coach Laurens about our findings. We've discussed a few ideas that could help the OCR reliability. We said that we wanted to focus on the technical part (OCR & ML) of the assignment and that we already had a prototype that could read images with OCR. We were struggling with the ML part however, and he gave us a nice suggestion:
 
 > Add a certainty number to the medicines. If you know the medicines is guessed right almost every time you don't have to look for similar medicines.
 
