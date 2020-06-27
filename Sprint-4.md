@@ -293,6 +293,8 @@ After knowing what I can and can't do when offline I began writing the scripts t
 ### Presentation to De Voorhoede
 De voorhoede always has an event on Fridays where they show off what projects they are working on to other colleagues. We were invited by Frank and Declan to show our own medicine scanner to De Voorhoede team. This was quite valuable to them, because this whole case was all about trying to find a better solution to their previous medicine scanner that worked via bar codes, and gave false positives.
 
+At first, I didn't realize how many people were present in the meeting. The UI only shows 10 people, but after a while I figured the amount of people that were watching was much larger, because you can expand the UI so it shows everyone. The entire screen filled up with people, including a stream that was turned on in the office itself where more people were watching the stream.
+
 Here you can see a screenshot from the event. Damian an I presented our cluster algorithm using Damians flow chart.
 <img width="1440" alt="Screenshot 2020-06-12 at 17 07 01" src="https://user-images.githubusercontent.com/33430653/85931126-535d2180-b8c2-11ea-9be8-03e3b5a7ebe5.png">
 
@@ -304,4 +306,30 @@ Anne said our presentation was very clear and he was impressed with how detailed
 ---
 
 ## Sunday
-- Finished offline history list
+I committed to have the offline functionality working this weekend, so I could focus on the documentation next week.
+
+### How it works
+#### Location
+I can't use another route for the history list, because that page might not be in the cache yet. Putting it on the homepage makes the most sense then, because that page is always cached. The medicines are therefore rendered on the notification element, but will remain hidden until the user has clicked the button to show the history list. 
+
+#### Rendering
+I use a client side template engine (I also used in WAFS) to render the cards, called tiny-mustache. I cache the library to make it available offline. Just like express-handlebars I use for SSR, this libaray is also based on mustache, so both templates looks similar and I don't need to modify the cards template too much.
+
+#
+
+#### Data
+I render the cards using data from local storage. Keep in mind that the homepage is always cached without history list and I am using JS to populate the list using the data from local storage.
+
+#
+
+#### Why it works offline
+Because the JS files are cached, I can dynamically insert data into the list from local storage on the homepage (which is also always cached). No internet is required to fetch other files.
+
+#
+
+### The result
+![](https://user-images.githubusercontent.com/33430653/84892649-3d6b8780-b09e-11ea-90be-f5194403ac5e.gif)
+
+---
+
+## Conclusion
