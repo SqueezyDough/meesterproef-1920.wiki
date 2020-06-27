@@ -30,6 +30,7 @@ In the morning I got up early to work on the empty clusters bug. After countless
 
 <details>
 <summary>The fix - explanation</summary>
+
 This post gave me the answer I was looking for.
 
 ![fix](https://user-images.githubusercontent.com/33430653/85926823-4d574880-b8a2-11ea-988e-2792efcc933e.png)
@@ -51,9 +52,16 @@ SCHEMA.update(
 
 </details>
 
-###
-- Fixed the DB issue. Fixed it by changing how medicines where pushed to a cluster and immediately populate it
-- Added no-js message
+#
+
+### Code review
+
+### Adding a notification when JS is disabled
+Our scanner is entirely dependent of having JavaScript (JS). There is no alternative to this. To read a camera stream and read it with OCR you need JS. Damian and I have made sure there always is a fallback for when JS is disabled in the form of Manual searching using a simple search input where no JS is required, but the fact remain half of our app will not work without JS.
+
+The user can't be expected to know this, so I made a notification that appears when JS is disabled.
+
+!nojs[](https://user-images.githubusercontent.com/33430653/84891388-14e28e00-b09c-11ea-9f37-65a6b83851d3.gif)
 
 # Thursday
 - Update sw: cache scripts, fonts, images and manifest
