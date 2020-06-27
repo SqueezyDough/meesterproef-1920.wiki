@@ -26,6 +26,31 @@ I also had an interview with INFO for a possible internship. This took about 1,5
 ### Fixing the damn bug
 In the morning I got up early to work on the empty clusters bug. After countless forums I've visited I finally saw a promising post.
 
+#
+
+<details>
+<summary>The fix - explanation</summary>
+This post gave me the answer I was looking for.
+
+![fix](https://user-images.githubusercontent.com/33430653/85926823-4d574880-b8a2-11ea-988e-2792efcc933e.png)
+> Source: https://stackoverflow.com/questions/33049707/push-items-into-mongo-array-via-mongoose
+
+#### Why this fixed my issue
+Previously I saved the medicines this way to create a relational data structure:
+```
+cluster.medicines.push(medicine_id)
+```
+
+As the post says this is the recommended way. However a problems occurs when you do a lot of concurrent writes like I do. Something gets messed up with the versioning, which ultimately leaves the cluster blank. Changing the code to a `$push` with the dollar sign fixed the versioning error.
+```
+SCHEMA.update(
+   { _id: cluster_id }, 
+   { $push: { medicines: medicine_id } },
+)
+```
+
+</details>
+
 ###
 - Fixed the DB issue. Fixed it by changing how medicines where pushed to a cluster and immediately populate it
 - Added no-js message
