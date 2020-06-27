@@ -420,5 +420,16 @@ The last thing I've done is to start refactoring some code on the base CSS files
 ### Clusters
 This week was mostly dedicated to the cluster model. If I pulled this off we had little to worry about for the last full week. The cluster model was a great success. I went from 18.400 medicines to 4.200 clusters in the end. I didn't expect such an improvement and it questioned the gains a bucket model could provide. I haven't really set my mind on that. It's not the most difficult thing to build, but I could also do other things that would be more meaningful for the user experience. There is definitely some extra time to do either one.
 
+#
+
+### DLC
+#### Complexity
+The DLC was tricky. When I created a DLC for RTW I could just copy and paste the events, because both the client and the server functions were just in a single file. This app is much more complex and it was hard to deal with that complexity. Data like clusters and medicines can be used on both the client, server and database, so I just defined it once in the DLC and show that the server is also using buckets for example.
+
+#### Functions
+I've limited the amount of functions in the DLC itself and chose to display them seperately. In the DLC you only see the main `wrapper` functions so you know when a medicine is searched and via which technology.
+
+#
+
 ### Design refresh
 I'm also very satisfied with the design refresh. The feedback I've got from both the teachers and the client are now thought out in the design. All I have to do is to write the code.
