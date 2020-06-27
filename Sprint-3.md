@@ -334,6 +334,7 @@ async function addMedicinesToClusters(cluster_names, medicines) {
 ### Data life cycle diagram (DLC)
 I created a DLC so we could better explain our solutions to the client and it provided important information for the readme.
 
+![DLC](https://user-images.githubusercontent.com/33430653/84509290-c57b1700-acc3-11ea-8bc8-447721836c55.png)
 ---
 
 ##Friday
