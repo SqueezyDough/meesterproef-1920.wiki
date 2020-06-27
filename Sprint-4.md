@@ -1,5 +1,5 @@
 ## Sprint goal
-> iets
+> Squash bugs, add fallbacks and feedback
 
 ## Monday
 ### Refactor homepage
