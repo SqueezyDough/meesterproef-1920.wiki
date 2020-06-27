@@ -286,12 +286,22 @@ When you are offline I need to think of what that really means for designing off
 #
 
 ### Local storage
-After knowing what I can and can't do when offline I began writing the scripts to add searched items to your local storage.
+After knowing what I can and can't do when offline I began writing the scripts to add searched items to your local storage. I choose to finish it somewhere in the next 2 days.
 
-- Meeting with client
-- Store medicines in Local storage
-- Began with history notification. doesn't show the data yet
-- Presentation to De Voorhoede
+#
+
+### Presentation to De Voorhoede
+De voorhoede always has an event on Fridays where they show off what projects they are working on to other colleagues. We were invited by Frank and Declan to show our own medicine scanner to De Voorhoede team. This was quite valuable to them, because this whole case was all about trying to find a better solution to their previous medicine scanner that worked via bar codes, and gave false positives.
+
+Here you can see a screenshot from the event. Damian an I presented our cluster algorithm using Damians flow chart.
+<img width="1440" alt="Screenshot 2020-06-12 at 17 07 01" src="https://user-images.githubusercontent.com/33430653/85931126-535d2180-b8c2-11ea-9be8-03e3b5a7ebe5.png">
+
+#
+
+#### Response from De Voorhoede
+Anne said our presentation was very clear and he was impressed with how detailed our solution was. It had some very clever optimizations that improved the performance and reliability. He did have a question about the recursive nature of our OCR scanner. He wondered if this would be running for maybe 10 minutes the app could crash because we kept saving the base64 string in a new variable. We explained we didn't. De base64 string is quite large and so we always overwrite the last value, until it has found a result.
+
+---
 
 ## Sunday
 - Finished offline history list
