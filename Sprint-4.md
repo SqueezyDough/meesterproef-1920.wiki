@@ -260,8 +260,12 @@ I decided the bucket system wouldn't check any more boxes. Its functionality is 
 ### The offline history list - Always accessible
 So I choose to build a history list that also works offline. For me this fits the user scenario very well. It's not only important that the web app is reliable, but also accessible. Making it accessible in environments where you can't rely on (fast) internet is an important feature for me. This would mean the web app also works well when you are abroad. This scenario is a very realistic scenario to use our web app anyway, because you might carry medicines with you where you want to find the leaflet for quickly.
 
+#
+
 ### Last client demo with feedback
 Today was also the last day we received feedback from the client, so I pitched the new idea to add a history list which is also available offline. he liked that idea a lot. Making the scanned medicines available to the user was a bonus assignment from Frank, but also making it available offline was a perfect enhancement.
+
+#
 
 ### How to design for dynamic offline data
 When you are offline I need to think of what that really means for designing offline functionality. I came up with the following list:
@@ -279,6 +283,8 @@ When you are offline I need to think of what that really means for designing off
 - Use client side rendering to render the cards that way, instead of SSR. I do also need to cache the client side template engine to make this work offline
 - Use local storage as my data source to render the cards from
 
+#
+
 ### Local storage
 After knowing what I can and can't do when offline I began writing the scripts to add searched items to your local storage.
 
@@ -287,5 +293,5 @@ After knowing what I can and can't do when offline I began writing the scripts t
 - Began with history notification. doesn't show the data yet
 - Presentation to De Voorhoede
 
-# Sunday
+## Sunday
 - Finished offline history list
