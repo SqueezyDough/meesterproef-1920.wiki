@@ -245,11 +245,38 @@ function fetchAndCache(request, cacheName) {
     })
 }
 ```
-<details>
+</details>
 
 ---
 
 ## Friday
+### History or buckets
+I'm planning to do some extra work over the weekend and I need to decide what last feature I want to build. Next week will be mostly dedicated to writing the Design rationale, squash some bugs and do some last optimizations. In my mind the bucket system and improving the offline experience both are valuable options. One is all about optimization and machine learning, and is also already thought out, the other improves the experience over all, especially when offline.
+
+I decided the bucket system wouldn't check any more boxes. Its functionality is already documented and implementing it would bring questionable performance improvements, unless the data set increases. The cluster solution simply outperformed my original expectations, so trying to improve it even more wouldn't tick anymore boxes on the rubric. The rubric is something that has my concern at the moment. Not because I think I haven't done enough, but I want to bring some extra enhancements to the UX, something that was lacking a bit at the moment.
+
+#
+
+### The offline history list - Always accessible
+So I choose to build a history list that also works offline. For me this fits the user scenario very well. It's not only important that the web app is reliable, but also accessible. Making it accessible in environments where you can't rely on (fast) internet is an important feature for me. This would mean the web app also works well when you are abroad. This scenario is a very realistic scenario to use our web app anyway, because you might carry medicines with you where you want to find the leaflet for quickly.
+
+### Last client demo with feedback
+Today was also the last day we received feedback from the client, so I pitched the new idea to add a history list which is also available offline. he liked that idea a lot. Making the scanned medicines available to the user was a bonus assignment from Frank, but also making it available offline was a perfect enhancement.
+
+### How to design for offline
+When you are offline I need to think of what that really means for designing offline functionality. I came up with the following list:
+
+#### What I can't do
+- I can't reach the server at all.
+- I can't render pages using SSR
+- I can't assume you can go to a different route, because that page might not be cached.
+- I can't reach any JS files delivered by CDN
+
+#### What I can do:
+- Cache necessary JS files
+- Cache the homepage immediately as part of the CORE cache, this means you can always go to the homepage
+- Use client side rendering to render the cards that way, instead of SSR. I do also need to cache the client side template engine to make this work offline
+- Use local storage as my data source to render the cards from
 
 - Meeting with client
 - Store medicines in Local storage
