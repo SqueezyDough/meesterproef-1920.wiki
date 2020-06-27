@@ -388,7 +388,7 @@ __Usage__
 
 The rest of the page is dedicated to explain the usage of the scanner. There are 2 ways to search for information; Scanning or manual searching. I've used some dummy images here as a placeholder. Next week, or the week after that I want to make real screenshots form the actual prototype.
 
-___Bottom CTA_
+__Bottom CTA__
 
 In a course Commercial design I learned to repeat the CTA on the bottom of the page to clearly communicate happy-flow continuation.
 
