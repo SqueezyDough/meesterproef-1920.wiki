@@ -67,6 +67,81 @@ The user can't be expected to know this, so I made a notification that appears w
 
 ![nojs](https://user-images.githubusercontent.com/33430653/84891388-14e28e00-b09c-11ea-9f37-65a6b83851d3.gif)
 
+<details>
+<summary>No JS - snippet</summary>
+
+```
+<noscript>
+  <style type="text/css">
+      .cta, .cta-bottom-header {display:none;}
+  </style>
+  <div class="no-script-msg">
+    <div class="page-inner">
+      <h2>
+        Uw Javascript staat uit!
+      </h2>
+
+      <p>
+        Als u gebruik wilt maken van de medicijn scanner heeft u javascript nodig. U kunt natuurlijk ook altijd handmatig uw medicijn zoeken.
+      </p>
+
+      <ul class="no-script-msg__options">
+        <li>
+          <a class="btn -link" href="https://support.microsoft.com/nl-nl/office/javascript-inschakelen-7bb9ee74-6a9e-4dd1-babf-b0a1bb136361#:~:text=Klik%20op%20het%20pictogram%20Gereedschap,sites%20JavaScript%20uitvoeren%20(aanbevolen)." target="_blank">
+            <span>Hoe zet ik javascript aan?</span>
+          </a>
+        </li>
+        <li>
+          <a class="btn -link" href="/overview"><span>Handmatig zoeken</span></a>
+        </li>
+      </ul>   
+    </div>    
+  </div>
+</noscript>
+```
+</details>
+
+#
+
+### Refactored cards component
+The card component could also be refreshed to better fit the new design. The card component was used for displaying medicines on both the Overview page and the scanner page, so I had to make sure it would work well on both pages.
+
+<details>
+<summary>Card redesign - explanation</summary>
+
+#### Cards
+Cards now look a bit more clean displaying only the name and registration number
+
+<img width="1440" alt="Screenshot 2020-06-12 at 09 24 26" src="https://user-images.githubusercontent.com/33430653/85929091-4fc19e80-b8b2-11ea-80ae-329b24a4e6e6.png">
+
+#
+
+#### Card details
+<img width="1440" alt="Screenshot 2020-06-12 at 09 24 29" src="https://user-images.githubusercontent.com/33430653/85929089-4e907180-b8b2-11ea-9ebd-433eed308daf.png">
+
+When clicking on the button, you can see an overlay that shows everything you need to know. This works with only CSS and HTML, but whats bad about it is that you can still scroll when the overlay is active. 
+
+#
+
+#### Enhancing no scroll
+To fix this I wrote an enhancement using JS that fixes the body so you can't scroll anymore.
+
+```
+// fix scroll when modal is open
+details_checkboxes.forEach(chk => {
+  chk.addEventListener('click', () => {
+    if (chk.checked) {
+      document.body.style.position = 'fixed'
+    } else {
+      document.body.style.position = ''
+    }  
+  })
+})
+```
+</details>
+
+---
+
 # Thursday
 - Update sw: cache scripts, fonts, images and manifest
 - Fix form no-js message on mobile
