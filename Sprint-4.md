@@ -263,7 +263,7 @@ So I choose to build a history list that also works offline. For me this fits th
 ### Last client demo with feedback
 Today was also the last day we received feedback from the client, so I pitched the new idea to add a history list which is also available offline. he liked that idea a lot. Making the scanned medicines available to the user was a bonus assignment from Frank, but also making it available offline was a perfect enhancement.
 
-### How to design for offline
+### How to design for dynamic offline data
 When you are offline I need to think of what that really means for designing offline functionality. I came up with the following list:
 
 #### What I can't do
@@ -271,12 +271,16 @@ When you are offline I need to think of what that really means for designing off
 - I can't render pages using SSR
 - I can't assume you can go to a different route, because that page might not be cached.
 - I can't reach any JS files delivered by CDN
+- The service worker can only cache static pages so rendering the data via SSR and then saving it to the cache would mean it can't be updated again.
 
 #### What I can do:
 - Cache necessary JS files
 - Cache the homepage immediately as part of the CORE cache, this means you can always go to the homepage
 - Use client side rendering to render the cards that way, instead of SSR. I do also need to cache the client side template engine to make this work offline
 - Use local storage as my data source to render the cards from
+
+### Local storage
+After knowing what I can and can't do when offline I began writing the scripts to add searched items to your local storage.
 
 - Meeting with client
 - Store medicines in Local storage
