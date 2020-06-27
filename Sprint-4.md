@@ -312,6 +312,8 @@ I committed to have the offline functionality working this weekend, so I could f
 #### Location
 I can't use another route for the history list, because that page might not be in the cache yet. Putting it on the homepage makes the most sense then, because that page is always cached. The medicines are therefore rendered on the notification element, but will remain hidden until the user has clicked the button to show the history list. 
 
+#
+
 #### Rendering
 I use a client side template engine (I also used in WAFS) to render the cards, called tiny-mustache. I cache the library to make it available offline. Just like express-handlebars I use for SSR, this libaray is also based on mustache, so both templates looks similar and I don't need to modify the cards template too much.
 
