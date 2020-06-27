@@ -565,4 +565,4 @@ This week I needed to squash a critical bug. It took much more time then I expec
 
 After that everything I did was about improving the UI as much as I could. I like the new little features and I am especially proud of the offline history list. Something I have never done before, and it was fun to find a solution to make it work dynamically offline.
 
-Next week there is room for some small improvements, but in terms of main functionalities this is what I have done for this project. I didn't add complexity just for the sake of complexity, although it might sometimes feel that way. I think each feature is a different peace of the puzzle. They all add up in creating an app that can challenge Voorhoede's previous solution.
+Next week there is room for some small improvements, but in terms of main functionalities this is what I have done for this project. I didn't add complexity just for the sake of complexity, although it might sometimes feel that way. I think each feature is a different piece of the puzzle. They all add up in creating an app that can challenge Voorhoede's previous solution.
