@@ -93,7 +93,7 @@ I asked if it was better to bind the clusters when the first user searches fot t
 
 Laurens also said it was good to have a list of clusters that do not scan very well, so you can improve on it later.
 
-##
+#
 
 ### Bind similar clusters
 After talking to Laurens I tried to bind the clusters that were similar.
@@ -292,7 +292,7 @@ async function bindSimilarClusters(names) {
 ```
 </details>
 
-#
+---
 
 ## Thursday
 ### Design review
@@ -333,6 +333,8 @@ async function addMedicinesToClusters(cluster_names, medicines) {
 
 ### Data life cycle diagram (DLC)
 I created a DLC so we could better explain our solutions to the client and it provided important information for the readme.
+
+---
 
 ##Friday
 - create wireframes
