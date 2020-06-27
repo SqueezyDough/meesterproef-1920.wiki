@@ -143,7 +143,110 @@ details_checkboxes.forEach(chk => {
 
 ---
 
-# Thursday
+## Thursday
+### Design review
+> Question: Asked feedback on my new design
+
+The homepage appeared to be very clear, but Vasilis had some feedback on the scanner page. I use percentages top communicate how sure we are about the 
+results, but according to Vasilis this is more something interesting to know for a developer, not for the user, and I have to say I agree with him on this. Its much better to change the text to be more suggestive when you are not certain about the given OCR output.
+
+He also said something about the results list where the best matched medicines are shown. He said that it was better to just show the best match and ask if it is correct or not. If it's not correct, the user can click a button to view the other medicines that match but with a lower percentage. In can use this button click as feedback to update the algoritm.
+
+The last feedback he had for me was about the brand names. There's no difference between C1000 Paracetamol and Albert Heijn Paracetamol, but the UI suggests that there is. I told him that this was true in this case, but I don't know enough about medicines to know if this is also true for other medicines with different brands. It might be, so I left it in.
+
+#
+
+### Discussing my feedback with Damian
+Damian agreed with most of the feedback from Vasilis, but did not agree about only showing the best result. He said some people might not notice that there are more medicines that match with the output and this could result in false positives. Although the web app didn't do anything wrong, the user could still pick the wrong result, because other results were hidden. A fair point, but I was unsure if it wouldn't be clear that there were more results when you click on the button. The button is quite large and there are almost no distracting elements on the page.
+
+At this point we were at an impasse. I preferred hiding the other results so we can use that button as a trigger to train our algorithm. Damian wanted to show all the results out of fear someone would assume the shown result is the only right result.
+
+##### Creating two designs
+We created 2 different designs, so we could better evaluate both options.
+
+<details>
+<summary>Show the best result (My preference)</summary>
+
+![short](https://user-images.githubusercontent.com/33430653/84772902-e7361000-afdb-11ea-9b15-995fb472cc96.png)
+</details>
+
+<details>
+<summary>Show all results (Damians preference)</summary>
+
+![long](https://user-images.githubusercontent.com/33430653/84772896-e43b1f80-afdb-11ea-961a-bdda78cc82d5.png)
+</details>
+
+#### Meeting up with our client
+I thought this might be something the client has a better view of, so we met with him that same day. Frank thought it was hard for him which design was better. He had a small preference for showing only the best result, because it wouldn't show other results which most likely wouldn't be relevant, but added that it would be better to test this with the target audience.
+
+#### Meeting with Vasilis again
+##### Two use cases
+Because the idea came from Vasilis originally we met up with him together sop Damian could express his concerns, and it was here where I finally understood my own design. This sounds weird, but Vasilis mentioned that both design have a different use case. I haven't thought about that in this way. 
+
+##### Well trained model
+Showing only one result makes sense when the model is well trained and you can be 99% sure that that is the right medicine. It still provides an escape for the 1% by clicking on the button and show the other results, but this is often not necessary. 
+
+##### Untrained model
+Showing the full list makes sense when the model is not trained well enough to make guesses that are almost certain. This is the state where our app is in at the moment, so choosing this design is right for now.
+
+#
+
+### Improving the service worker
+I've added the service worker to the project weeks ago and it only provided very basic functionality, like caching the HTML pages to improve load time. My service worker from RTW did much more and I wanted to add that functionality to this project as well. The new service worker can also cache scripts, images and fonts. Caching script files opened up the possibility to add some nice offline features like rendering medicines from your local storage.
+
+<details>
+<summary>Open dynamic caches - snippet</summary>
+
+```
+self.addEventListener('fetch', e => {
+  const file_type = e.request.destination
+  const IGNORE = [
+    'https://unpkg.com/tesseract.js@v2.1.0/dist/tesseract.min.js',
+    'https://cdn.jsdelivr.net/npm/algoliasearch@4/dist/algoliasearch.umd.ejs',
+    'https://unpkg.com/tesseract.js@v2.1.0/dist/worker.min.js',
+    'https://unpkg.com/tesseract.js-core@v2.2.0/tesseract-core.wasm.js'
+  ] 
+
+  // ignore these files
+  if (IGNORE.includes(e.request.url)) return false
+
+  // cache only strategy
+  if (isCoreGetRequest(e.request))  {
+    // open from cache
+    e.respondWith(
+      caches.open(CORE_CACHE_NAME)
+      .then(cache => cache.match(e.request.url))
+    )
+    // generic fallback
+  } else if (isHtmlGetRequest(e.request) || (isFileGetRequest(e.request, file_type) && isCachedfile_type(file_type))) {
+    e.respondWith(
+      caches.open(`${file_type}-cache`)
+      .then(cache => cache.match(e.request.url))
+      .then(res => res ? res : fetchAndCache(e.request, `${file_type}-cache`)
+        .catch(e => {
+          return caches.open(CORE_CACHE_NAME)
+            .then(cache => cache.match('/offline'))
+        })
+      )
+    )
+  }
+})
+
+function fetchAndCache(request, cacheName) {
+  return fetch(request)
+    .then(response => {
+      if (!response.ok) {
+        throw new TypeError('Bad response status');
+      }
+
+      const clone = response.clone()
+      caches.open(cacheName).then((cache) => cache.put(request.url, clone))
+      return response
+    })
+}
+```
+<details>
+.
 - Update sw: cache scripts, fonts, images and manifest
 - Fix form no-js message on mobile
 
