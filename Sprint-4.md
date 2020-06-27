@@ -55,11 +55,15 @@ SCHEMA.update(
 #
 
 ### Code review
+> Question: Ask feedback about my Data life cycle diagram
+I've gotten positive feedback on my DLC. The color coded labels that represent reused data structures is smart and clear. The DLC is already complex enough as it is, so add the function descriptions below the DLC for reference.
+
+#
 
 ### Adding a notification when JS is disabled
 Our scanner is entirely dependent of having JavaScript (JS). There is no alternative to this. To read a camera stream and read it with OCR you need JS. Damian and I have made sure there always is a fallback for when JS is disabled in the form of Manual searching using a simple search input where no JS is required, but the fact remain half of our app will not work without JS.
 
-The user can't be expected to know this, so I made a notification that appears when JS is disabled.
+The user can't be expected to know this, so I made a notification that appears when JS is disabled. The action buttons also change. You first see a button that links to a instruction page about how you can enable JS again. The other button links to our page where you can search without the use of JS.
 
 ![nojs](https://user-images.githubusercontent.com/33430653/84891388-14e28e00-b09c-11ea-9f37-65a6b83851d3.gif)
 
