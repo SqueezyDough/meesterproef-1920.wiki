@@ -335,9 +335,31 @@ async function addMedicinesToClusters(cluster_names, medicines) {
 I created a DLC so we could better explain our solutions to the client and it provided important information for the readme.
 
 ![DLC](https://user-images.githubusercontent.com/33430653/84509290-c57b1700-acc3-11ea-8bc8-447721836c55.png)
+
+I sat down with Damian to map all the important functions in detail.
+
+#### Client functions
+| Name | Trigger | Function |
+| ------------- |-------------| -----|
+| nameDetectionHandler | When the user scans a medicine by name | Validates name, send it to the server and outputs the result |
+| registrationNumberHandler | When the user scans a medicine by registration number | Validates registration number, send it to the server and outputs the result |
+| appendTesseractOutput | When it receives a response from the server | Display the result that has been scanned by tesseract |
+| appendMedicineCards | When it receives a response from the server | Append medicine cards
+| appendLoadingState | When the OCR output is validated | Appends the loading state
+| removeLoadingState | When it receives a response from the server | Removes the loading state
+
+#### Server functions
+| Name | Trigger | Function |
+| ------------- |-------------| -----|
+| databaseSearch | When the server receives a medicine name from the client | Return the best match it finds in the database
+| tesseractSearch | When the server receives a registration number from the client | finds the best match using Algolia search
+| overviewSearch | When the user searched on the overview page | extract search value from the string it receives from the client and finds the best match using Algolia search
+| additionalWordsFilter | When additional words are found | Improve best match by trying to find matching additional words
 ---
 
-##Friday
+## Friday
+Our approach for our assignment has had a mainly technical focus. After I've finished the back-end for the most part (although not entirely without bugs) and Damian finished most of the OCR worker on the client, it was time to update the UI to better translate all the stuff we had made. I created some new designs to improve the experience for the user.
+
 - create wireframes
 - Change homepage UI
 
