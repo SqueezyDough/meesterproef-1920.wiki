@@ -325,7 +325,7 @@ I render the cards using data from local storage. Keep in mind that the homepage
 #
 
 #### Why it works offline
-Because the JS files are cached, I can dynamically insert data into the list from local storage on the homepage (which is also always cached). No internet is required to fetch other files.
+Because the JS files are cached, I can dynamically insert data into the list from local storage on the homepage (which is also always cached). No internet is required to fetch other files or data.
 
 #
 
