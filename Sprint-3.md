@@ -17,6 +17,12 @@ When looking at the data I saw that lots of medicines can be grouped together by
 
 #
 
+__First results__
+
+![bind-on-include-word-in-fullname](https://user-images.githubusercontent.com/33430653/85924341-06f9ed80-b892-11ea-9ce5-f495039c1571.png)
+
+#
+
 #### Writing cluster rules
 Sometimes a medicine also has a brand name, but is also practically the same if compared with the same medicine from other brands, like C1000 Paracetamol or Albert Heijn Paracetamol. Looking at the first word would get us very weird cluster names. Albert Heijn Paracetamol became Albert for example. I've come up with the idea to add different rules a cluster should follow when it is created.
 
@@ -70,6 +76,8 @@ rule.subscriptions.forEach(subscription => {
 
 ### Cluster optimization results
 When adding clusters and applying cluster rules I went from __18.000+__ unique medicines to __4.200__ clusters. This makes it much easier to search through.
+
+![take-first-word-or-sub](https://user-images.githubusercontent.com/33430653/85924318-de71f380-b891-11ea-8da7-c659a17ae3ea.png)
 
 ---
 
@@ -287,10 +295,46 @@ async function bindSimilarClusters(names) {
 #
 
 ## Thursday
-- Populate clusters with medicines
-- Create DLC
+### Design review
+> Question: Ideas for feedback when scanning
+
+Many things could go wrong when scanning. The user environment also plays a big role when scanning a medicine because you are using the camera, so I asked if there were good examples out there for giving feedback and error handling.
+
+I got the suggestion to look at QR scanners, because these also scan codes. I don't think it is the best example however, because the technology is far more accurate and reliable. Scanning QR codes is really fast nowadays, even when the image is blurry, but it was still worth to look at.
+
+Because the environment plays such a huge role, I could add tips the user can see when the scanning takes longer than expected.
+Vasilis also said I could use the the data from a medicine that is not scanning well to update the algoritm. This was something I already was thinking about.
+
+#
+
+### Populate clusters
+the last step I had to do with thee clusters is to populate them with medicines. I already had unique clusters that were most;y based on the first name of a medicine, but the most crucial part is to actually populate them, so we can search medicines using the cluster model.
+
+<details>
+<summary>Populate clusters - snippet</summary>
+
+This was the first iteration of this function and it wasn't optimal. The idea of this function is that it tries to find a cluster that best matches the medicine name. It had its problems both when populating as with saving it to the database, but it worked for most cases.
+
+```
+async function addMedicinesToClusters(cluster_names, medicines) {
+  medicines.forEach(async medicine => {
+    const preferredIdentifier = await clusters_controller.rules(medicine.title) 
+    const compared_names = string_similarity.findBestMatch(preferredIdentifier, cluster_names)
+    const best_matched_cluster_name = cluster_names[compared_names.bestMatchIndex]
+    const matched_cluster = await clusters_controller.findByIdentifier(best_matched_cluster_name)
+
+    clusters_controller.addMedicine(matched_cluster._id, medicine._id)
+  })
+}
+```
+</details>
+
+#
+
+### Data life cycle diagram (DLC)
+I created a DLC so we could better explain our solutions to the client and it provided important information for the readme.
 
 ##Friday
-- create wireframew
+- create wireframes
 - Change homepage UI
 
