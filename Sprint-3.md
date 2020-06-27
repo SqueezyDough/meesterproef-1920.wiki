@@ -1,5 +1,5 @@
 ## Sprint goal
-> This sprint was all about implementing the cluster model from last week.
+> This sprint was all about implementing the cluster model from last week and giving the design a refresh.
 
 ## Monday
 I had my first day off.
