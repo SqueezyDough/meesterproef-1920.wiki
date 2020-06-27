@@ -1,5 +1,10 @@
-# Monday
-- Refactored homepage styling
+## Sprint goal
+> iets
+
+## Monday
+### Refactor homepage
+I've spent the entire day to finish what I started last Froday, refactor the homepage using the design I've made.
+
 ![homepage](https://user-images.githubusercontent.com/33430653/84029857-5df75b80-a993-11ea-947e-e66f3edcc450.gif)
 
 # Tuesday
