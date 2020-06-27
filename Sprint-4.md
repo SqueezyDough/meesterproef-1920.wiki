@@ -246,11 +246,11 @@ function fetchAndCache(request, cacheName) {
 }
 ```
 <details>
-.
-- Update sw: cache scripts, fonts, images and manifest
-- Fix form no-js message on mobile
 
-# Friday
+---
+
+## Friday
+
 - Meeting with client
 - Store medicines in Local storage
 - Began with history notification. doesn't show the data yet
