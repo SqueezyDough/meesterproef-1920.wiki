@@ -61,7 +61,7 @@ Our scanner is entirely dependent of having JavaScript (JS). There is no alterna
 
 The user can't be expected to know this, so I made a notification that appears when JS is disabled.
 
-!nojs[](https://user-images.githubusercontent.com/33430653/84891388-14e28e00-b09c-11ea-9f37-65a6b83851d3.gif)
+![nojs](https://user-images.githubusercontent.com/33430653/84891388-14e28e00-b09c-11ea-9f37-65a6b83851d3.gif)
 
 # Thursday
 - Update sw: cache scripts, fonts, images and manifest
