@@ -360,6 +360,65 @@ I sat down with Damian to map all the important functions in detail.
 ## Friday
 Our approach for our assignment has had a mainly technical focus. After I've finished the back-end for the most part (although not entirely without bugs) and Damian finished most of the OCR worker on the client, it was time to update the UI to better translate all the stuff we had made. I created some new designs to improve the experience for the user.
 
-- create wireframes
-- Change homepage UI
+<details>
+<summary>Old homepage- image</summary>
 
+The old design had almost no imformation on it and didn't inform the user about the usage of the medicine scanner. This was also mentioned by the client. I've made some improvements to better inform our users.
+
+![old](https://user-images.githubusercontent.com/33430653/83313152-3e369980-a215-11ea-87a9-30e60881a499.png)
+
+</details>
+
+#
+
+<details>
+<summary>New homepage- image</summary>
+
+![](https://user-images.githubusercontent.com/33430653/85925316-ef256800-b897-11ea-9af9-3fa047902b26.png)
+
+__CTA__
+
+For the new design I refactored the dotted background so it only covered the Call to action part of the website. This section is supposed to stand out and so it also has custom buttons that look like you are scanning something.
+
+__History__
+
+Our client had a wish to make the web app remember the scanned items, so the user can later view them again easily. I made a notification on the top of the page, so the user sees the history immediately.
+
+__Usage__
+
+The rest of the page is dedicated to explain the usage of the scanner. There are 2 ways to search for information; Scanning or manual searching. I've used some dummy images here as a placeholder. Next week, or the week after that I want to make real screenshots form the actual prototype.
+
+___Bottom CTA_
+
+In a course Commercial design I learned to repeat the CTA on the bottom of the page to clearly communicate happy-flow continuation.
+
+</details>
+
+#
+
+<details>
+<summary>Scanner results - image</summary>
+
+![perc](https://user-images.githubusercontent.com/33430653/85925643-0e24f980-b89a-11ea-98bc-8b63813c4114.png)
+
+__Header__
+
+You see that I use the same styling for the CTAs from the homepage here as the header to create a more coherent design.
+
+__Results__
+
+I've also updated what you would see when you have scanned an item. On the top you would see what the OCR scanner has scanned. I wanted the app to always be suggestive instead of definitive, because we can't fully rely on the OCR scanner. This would mean I would always ask if the top shown medicine is the correct one and show other options that are also close to the top result. I've included percentages so the user would know how well it has matches with the OCR output.
+
+</details>
+
+### Refactoring homepage
+The last thing I've done is to start refactoring some code on the base CSS files to implement the design refresh.
+
+---
+
+## Conclusion
+### Clusters
+This week was mostly dedicated to the cluster model. If I pulled this off we had little to worry about for the last full week. The cluster model was a great success. I went from 18.400 medicines to 4.200 clusters in the end. I didn't expect such an improvement and it questioned the gains a bucket model could provide. I haven't really set my mind on that. It's not the most difficult thing to build, but I could also do other things that would be more meaningful for the user experience. There is definitely some extra time to do either one.
+
+### Design refresh
+I'm also very satisfied with the design refresh. The feedback I've got from both the teachers and the client are now thought out in the design. All I have to do is to write the code.
