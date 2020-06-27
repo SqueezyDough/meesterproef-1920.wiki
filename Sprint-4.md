@@ -56,6 +56,7 @@ SCHEMA.update(
 
 ### Code review
 > Question: Ask feedback about my Data life cycle diagram
+
 I've gotten positive feedback on my DLC. The color coded labels that represent reused data structures is smart and clear. The DLC is already complex enough as it is, so add the function descriptions below the DLC for reference.
 
 #
