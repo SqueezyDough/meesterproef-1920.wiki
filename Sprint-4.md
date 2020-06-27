@@ -1,5 +1,5 @@
 ## Sprint goal
-> Squash bugs, add fallbacks and feedback
+> Squash bugs, tweak design, add fallbacks and feedback
 
 ## Monday
 ### Refactor homepage
