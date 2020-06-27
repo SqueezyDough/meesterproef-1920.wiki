@@ -3,15 +3,30 @@
 
 ## Monday
 ### Refactor homepage
-I've spent the entire day to finish what I started last Friday, refactor the homepage using the design I've made.
+I've spent the entire day to finish what I started last Friday, refactor the homepage using the design I've made. The images will be replaced with real mockups later.
 
 ![homepage](https://user-images.githubusercontent.com/33430653/84029857-5df75b80-a993-11ea-947e-e66f3edcc450.gif)
 
-# Tuesday
-- Spent the entire day and a bit from the next day to fix a db issue where some cluster would be empty
-- Also had a meeting with Info.nl
+---
 
-# Wednesday
+## Tuesday
+### The empty clusters bug
+Most clusters were populated with the correct medicines, but a strange issue occurred after the 200th cluster or so. All these clusters were empty. It was important this issue was fixed because Damian had some medicines he was testing with that returned empty clusters. I hoped to finish this in just a few hours. Damian was also waiting for me to fix this because he had some other stuff planned with the data. He did some other stuff in the meantime.
+
+Debugging this was painfully slow and hard to point down where the issue occurred. I had to keep dropping the collections and create them again with different possible fixes, but nothing helped. Dropping the entire collection and creating them again for 18.400 medicines took about 5-10 minutes each time, so you get why this process was very slow. When debugging, nothing seemed to be wrong with how the clusters were created or how the medicines where matched to a cluster. After a whole day I did refactor some code in the meantime, but nothing materialized in a fix for this bug, although I did exclude possible problems. I had to try again the next day.
+
+#
+
+### Interview with INFO
+I also had an interview with INFO for a possible internship. This took about 1,5 hours in total.
+
+---
+
+## Wednesday
+### Fixing the damn bug
+In the morning I got up early to work on the empty clusters bug. After countless forums I've visited I finally saw a promising post.
+
+###
 - Fixed the DB issue. Fixed it by changing how medicines where pushed to a cluster and immediately populate it
 - Added no-js message
 
