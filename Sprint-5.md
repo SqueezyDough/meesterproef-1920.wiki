@@ -8,15 +8,20 @@ Since the web app is finished I can replace the dummy images on the homepage to 
 #### Homepage with new mockups
 ![hp](https://user-images.githubusercontent.com/33430653/84889533-4dcd3380-b099-11ea-8554-952c835b9302.gif)
 
+#
 
 ### Design rationale 
 I've spent the rest of the day to write chapters for the design rationale.
 
+---
+
 ## Tuesday
-- Spent whole day on DR
+### Design rationale
+Wrote more chapters for the design rationale. Design rationale done for 80%.
 
-Added function descriptions to DLC
+#
 
+### Functions data life cycle
 I sat down with Damian to map all the important functions in detail.
 
 #### Client functions
@@ -36,6 +41,8 @@ I sat down with Damian to map all the important functions in detail.
 | tesseractSearch | When the server receives a registration number from the client | finds the best match using Algolia search
 | overviewSearch | When the user searched on the overview page | extract search value from the string it receives from the client and finds the best match using Algolia search
 | additionalWordsFilter | When additional words are found | Improve best match by trying to find matching additional words
+
+---
 
 ## Wednesday
 - Made gifs for homepage
