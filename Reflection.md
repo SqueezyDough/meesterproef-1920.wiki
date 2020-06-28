@@ -81,7 +81,9 @@ De database is altijd de single source of truth. De server kan wel proberen de u
 ---
 
 ### Web design
-Web design komt het minste in onzer web app terug. Ik heb me wel verdiept wie onze gebruiker is en hier een user scenario voorgeschreven. Naast de reguliere gesprekken met de docunten hebben we ook nog aparte meetings met ze gepland, waar we onze design keuzes valideerden en feedback vroegen. Hierdoor heeft de resultaten pagina's nu 2 design met elk een eiegn use case.
+Web design komt het minste in onzer web app terug. Ik heb me wel verdiept wie onze gebruiker is en hier een user scenario voorgeschreven. Naast de reguliere gesprekken met de docunten hebben we ook nog aparte meetings met ze gepland, waar we onze design keuzes valideerden en feedback vroegen. Hierdoor heeft de resultaten pagina's nu 2 design met elk een eigen use case.
+
+Het testen met echte gebruikers is zeker voor deze app erg belangrijk. Zowel om de we app zelf te valideren als om het model te trainen, maar door de beperkte ontwikkeltijd en Corona hebben we de feedback vooral bij de docenten en de klant gehaald.
 
 ####  Er is een user scenario geschreven dat aansluit bij de identiteit van de test persoon.
 Ik heb een user scenario geschreven om beter te begrijpen wie onze gebruiker precies is.
