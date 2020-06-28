@@ -1,11 +1,23 @@
 ## Rubric
 ### WAFFS 
-| Wat        | Hoe           | Waarom  |
-| ------------- |-------------| -----|
-| De code bevat geen syntaxfouten en is netjes opgemaakt | Duidlijke namen voor functies en variabelen. Ondescheid in camelcase en snakecase voor functies en constante variabelen. | Standaard eis voor een professionele app |
-| Code is correct gescoped en opgedeeld in modules die overeen komen met het actor diagram.| Gebruik gemaakt van modules. App is gestructureerd met een MVC pattern. | Standaard eis voor een professionele app  |
-| JSON data kan met een asynchrone request worden opgehaald uit een API | We gebruiken hiervoor de API die de klant heeft opgeleverd. We slaand e data op een andere manier op om de performance te optimaliseren | Optimalisatie vd data is belangrijk voor de schaalbaarheid en performance van de data. |
-| Routing & states kunnen, al dan niet met een micro library, worden gemanaged | Express routing | ik gebruik routing, zodat de gebruiker niet meteen gevraagd wordt om de camera aan te zetten zonder eerst interactie te hebben gehad met de app.
+#### De code bevat geen syntaxfouten en is netjes opgemaakt
+Damian en ik hebben duidelijke namen voor functies en variabelen afgesproken. Ondescheid in camelcase en snakecase voor functies en constante variabelen. Dit hebben we gedaan om een goede code consistenter te hebben, beter begrip voor andermans code en kan bugs verkomen.
+
+#### Code is correct gescoped en opgedeeld in modules die overeen komen met het actor diagram.
+We hebben ook goed nagedacht over een goede applicatiestructuur. We gebruiken MVC en delen onze views en CSS in in componenten. Routing en controllers staan los van elkaar. Hierdoor hebben we een goede seperation of concerns en is onze code ook modulair opgebouwd. Ik heb er voor gezorgd dat sommige functies door andere controllers gebruikt kunnen worden.
+
+##### Branches en code reviews
+Ik heb met Damian afgesproken dat we voor elke issue een nieuwe branch aanmaken. Nadat de issue klaar is moet er een pull request gedaan worden. De ander gaat dan eerst de code nakijken en dan mergen als het goed is of een conversation starten wanneer er iets niet goed is. Damian en ik hebben hierdoor al veel slordigheden opgelost, waardoor op de master altijd cleane code staat.
+
+#### JSON data kan met een asynchrone request worden opgehaald uit een API
+We gebruiken hiervoor de API die de klant heeft opgeleverd. We slaand de data op een andere manier op om de performance en reliability te optimaliseren en schaalbaarheid the waarborgen.
+
+#### Routing & states kunnen, al dan niet met een micro library, worden gemanaged 
+Ik gebruik routing, zodat de gebruiker niet meteen gevraagd wordt om de camera aan te zetten zonder eerst interactie te hebben gehad met de app. 
+
+#### State management
+Via JS heb ik een component gemaakt die wordt getoond op de homepage als er iets in je local storage staat. Als je offline bent of als je geen JS aan hebt staan krijg je een melding en past de UI zich hieraan aan, zodat de gebruiker niet naar pagina's kan die toch niet meer werken (Zonder JS of Internet)
+
 
 ### CSS
 | Wat        | Hoe           | Waarom  |
