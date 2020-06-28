@@ -75,6 +75,8 @@ De app wordt gehost op Heroku. Ik heb een DLC gemaakt waar ook de belangrijkste 
 
 De scanner kan real-time informatie ophalen van een medicijn. Om de resultaten sneller en betrouwbaarder te maken heb ik een hele data structuur uitgedacht die ook de schaalbaarheid van de data set kan waarborgen. Hierbij heb ik een ERD en een DLC gemaakt die de functionaliteiten goed kunnen visualiseren. 
 
+Ik heb gekozen voor een nieuwe datastructuur, zodat we het zoekalgoritme zelf in de hand houden en ook kunnen optimaliseren met Machine learning. Algolia en Elastic search zijn goede zoekmachines, maar wij kunnen dit algoritme niet aanpassen.
+
 #### Single source of truth 
 De database is altijd de single source of truth. De server kan wel proberen de uitkomst van het gescande medicijn te optimaliseren, maar veranderd nooit de waardes van een medicijn. Een Single source of truth zorgt ervoor dat de bron data altijd betrouwbaar is. Mutaties op de data kunnen ervoor zorgen dat de data niet meer klopt. Via de client kan geen data aangepast worden.
 
