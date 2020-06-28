@@ -60,7 +60,7 @@ I wrote some last additions for the design rationale.
 
 #
 
-### Preparations for presentation
+### Preparations for presenting our web app
 The last thing I did is to prepare what and how we would present our web app for Thursday and Friday. Frank already knows almost everything about our web app, but I do have the new offline history list to show him. We wanted to keep our presentation for Friday as simple as possible. We only wanted the show what the user will see and wouldn't get much into detail about the back-end. With the time we've gotten it didn't make much sense to explain the entire cluster and bucket system, unless someone from the audience asked about the data structure , we can shortly explain it.
 
 ---
