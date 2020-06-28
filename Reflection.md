@@ -1,4 +1,4 @@
-> Aangezien er in de rubric veel criteria staat in het Nederlands gaat deze wiki hier in het Nederlands verder. ik heb uit de rubrics criteria overgenomen waar mijn aandeel het duidelijkst uit voor komt.
+> Aangezien er in de rubric veel criteria staat in het Nederlands gaat deze wiki hier in het Nederlands verder. Ik heb uit de rubrics criteria overgenomen waar mijn aandeel het duidelijkst uit voor komt.
 
 ## Rubric
 ### WAFFS 
