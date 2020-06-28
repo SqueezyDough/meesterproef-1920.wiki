@@ -17,7 +17,7 @@ I've spent the rest of the day to write chapters for the design rationale.
 
 ## Tuesday
 ### Design rationale
-Wrote more chapters for the design rationale. Design rationale done for 80%.
+Wrote more chapters for the design rationale. Design rationale done for 90%.
 
 #
 
