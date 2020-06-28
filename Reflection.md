@@ -1,3 +1,5 @@
+> Aangezien er in de rubric veel criteria staat in het Nederlands gaat deze wiki hier in het Nederlands verder.
+
 ## Rubric
 ### WAFFS 
 #### De code bevat geen syntaxfouten en is netjes opgemaakt
