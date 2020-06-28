@@ -45,7 +45,25 @@ I sat down with Damian to map all the important functions in detail.
 ---
 
 ## Wednesday
-- Made gifs for homepage
-- Fixed sw bug where it would try to cahce cdn script
-- minified HTML
-- DR and Readme are pretty much done
+### Last fixes
+Today is the last day for this course. We encountered some last bugs an I did an optimization that would minify HTML.
+
+#
+
+### Made gifs
+I created some GIFs for both the design rationale and the readme. You've already seen most of them if you read this.
+
+#
+
+### Last additions to design rationale
+I wrote some last additions for the design rationale.
+
+#
+
+### Preparations for presentation
+The last thing I did is to prepare what and how we would present our web app for Thursday and Friday. Frank already knows almost everything about our web app, but I do have the new offline history list to show him. We wanted to keep our presentation for Friday as simple as possible. We only wanted the show what the user will see and wouldn't get much into detail about the back-end. With the time we've gotten it didn't make much sense to explain the entire cluster and bucket system, unless someone from the audience asked about the data structure , we can shortly explain it.
+
+---
+
+## Conclusion
+This week was more about some last fixes and writing the design rationale. It was important the web app looks finished when we are presenting it to the client and our fellow students. I think I've both pulled of a quality web app and a quality design rationale that explains the web app very well.
