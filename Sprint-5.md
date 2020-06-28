@@ -1,6 +1,16 @@
+## Sprint goal
+> Write Design Rationale and last fixes
+
 ## Monday
-- Made mockups
-- Finished first half of DR
+### Mockups
+Since the web app is finished I can replace the dummy images on the homepage to real screenshots.
+
+#### Homepage with new mockups
+![hp](https://user-images.githubusercontent.com/33430653/84889533-4dcd3380-b099-11ea-8554-952c835b9302.gif)
+
+
+### Design rationale 
+I've spent the rest of the day to write chapters for the design rationale.
 
 ## Tuesday
 - Spent whole day on DR
