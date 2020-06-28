@@ -13,6 +13,9 @@ We hebben ook goed nagedacht over een goede applicatiestructuur. We gebruiken MV
 ##### Branches en code reviews
 Ik heb met Damian afgesproken dat we voor elke issue een nieuwe branch aanmaken. Nadat de issue klaar is moet er een pull request gedaan worden. De ander gaat dan eerst de code nakijken en dan mergen als het goed is of een conversation starten wanneer er iets niet goed is. Damian en ik hebben hierdoor al veel slordigheden opgelost, waardoor op de master altijd cleane code staat.
 
+##### Offline rendering
+Om de zoekhistorie te renderen heb ik gebruik gemaakt van een client side template engine die de data vanuit local storage rendert.
+
 #
 
 #### JSON data kan met een asynchrone request worden opgehaald uit een API
