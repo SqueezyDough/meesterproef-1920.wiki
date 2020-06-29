@@ -34,7 +34,7 @@ Via JS heb ik een component gemaakt die wordt getoond op de homepage als er iets
 ### CSS to the rescue
 Onze case had vooral een erg technische uitdaging met Machine learning en OCR. De web app blinkt daarom niet uit in de vormgeving. Ik heb geprobeerd alsnog de web app een goede professionele uitstraling te geven en ik heb wel veel tijd besteed om de CSS modulair op te zetten.
 
-#### You can show that you can use the cascade, inheritance and specificity in your project
+#### Je kunt `cascade`, `inheritance` en `specificity` toepassen in je project
 CSS is opgebouwd in componenten en is pre-processed. Ik heb componenten gemaakt voor de basis-styling / classes en zo nodig gebruik ik die later weer. Ik gebruik BEM als CSS convention. Goeie modulaire CSS vind ik belangrijk om je CSS overzichtelijk te houden en makkelijk kan uitbouwen / onderhouden.
 
 Ik heb gebruik gemaakt van bepaalde selectoren als `~` en `+` om cia `checkboxes` overlays the maken wanneer je op een button klikt die meer informatie laat zien over een medicijn.
