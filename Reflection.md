@@ -1,7 +1,7 @@
 > Aangezien er in de rubric veel criteria staat in het Nederlands gaat deze wiki hier in het Nederlands verder. Ik heb uit de rubrics criteria overgenomen waar mijn aandeel het duidelijkst uit voortkomt.
 
 ## Rubric
-### WAFFS 
+### WAFS 
 #### De code bevat geen syntaxfouten en is netjes opgemaakt
 Damian en ik hebben duidelijke namen voor functies en variabelen afgesproken. Ondescheid in camelcase en snakecase voor functies en constante variabelen. Dit hebben we gedaan om een goede code consistenter te hebben, beter begrip voor andermans code en kan bugs verkomen.
 
